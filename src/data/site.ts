@@ -4,8 +4,8 @@
  */
 export const site = {
 	name: "NexaFlow",
-	/** Live URL of this upgraded version (set SITE_URL on Vercel too). */
-	afterUrl: "https://nexaflow-pro.vercel.app",
+	/** Live URL of this upgraded version. Follows `site` in astro.config.mjs / the SITE_URL variable. */
+	afterUrl: import.meta.env.SITE.replace(/\/$/, ""),
 	/** Live URL of the original version, kept online for the before/after comparison. */
 	beforeUrl: "https://nexaflow-saas.vercel.app",
 	/** Source code of this version. */

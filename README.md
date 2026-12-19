@@ -126,11 +126,15 @@ uses them automatically. Without them the page still looks complete.
    git remote add origin https://github.com/irfanarslan-ux/nexaflow-pro.git
    git push -u origin main
    ```
-3. On vercel.com → **Add New → Project** → import `nexaflow-pro`. Vercel detects
-   Astro; keep the defaults and deploy.
-4. If the URL isn't `https://nexaflow-pro.vercel.app`, update `afterUrl` in
-   `src/data/site.ts` and add an environment variable `SITE_URL` with the real URL
-   in Vercel (Settings → Environment Variables), then redeploy.
+3. On Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** → pick
+   `nexaflow-pro`. Framework preset **Astro**, build command `npm run build`,
+   output directory `dist`. Add the environment variable `NODE_VERSION` = `22`.
+4. The site expects to live at `https://nexaflow-pro.pages.dev`. If Cloudflare gives
+   a different address (or you add your own domain), add an environment variable
+   `SITE_URL` with the real URL (Settings → Variables and Secrets) and redeploy.
+   The sitemap, social previews, structured data and case-study links all follow it.
+
+Every `git push` to `main` redeploys automatically.
 
 Leave the original `nexaflow-saas` project online: the case study links to it.
 
