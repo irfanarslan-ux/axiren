@@ -1,0 +1,105 @@
+---
+// Fictional company wordmarks for the portfolio demo.
+const companies = [
+	{ name: "Vertex", icon: "◆" },
+	{ name: "Northstar", icon: "✦" },
+	{ name: "Lumina", icon: "◐" },
+	{ name: "CloudPeak", icon: "▲" },
+	{ name: "Orbit", icon: "◎" },
+	{ name: "Aperture", icon: "✺" },
+	{ name: "Brightline", icon: "◇" },
+	{ name: "Helix", icon: "✧" },
+];
+---
+
+<section class="trusted-section" aria-labelledby="trusted-title">
+	<div class="container">
+		<p id="trusted-title" class="trusted-label" data-reveal>
+			Trusted by teams who ship
+		</p>
+
+		<div class="marquee" data-reveal data-reveal-delay="1">
+			{
+				[0, 1].map((copy) => (
+					<ul class="marquee-track" aria-hidden={copy === 1 ? "true" : undefined}>
+						{companies.map((company) => (
+							<li class="company">
+								<span class="company-icon" aria-hidden="true">
+									{company.icon}
+								</span>
+								<span class="company-name">{company.name}</span>
+							</li>
+						))}
+					</ul>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.trusted-section {
+		position: relative;
+		padding: 2.5rem 0 5rem;
+	}
+
+	.trusted-section::before {
+		position: absolute;
+		top: 0;
+		right: 0;
+		left: 0;
+		height: 1px;
+		background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+		content: "";
+	}
+
+	.trusted-label {
+		margin-bottom: 2.3rem;
+		color: var(--color-text-muted);
+		font-size: 0.74rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-align: center;
+		text-transform: uppercase;
+	}
+
+	.marquee-track {
+		padding: 0;
+		margin: 0;
+		list-style: none;
+	}
+
+	.company {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		color: rgba(203, 213, 225, 0.5);
+		white-space: nowrap;
+		transition: color 180ms ease;
+	}
+
+	.company:hover {
+		color: var(--color-text);
+	}
+
+	.company-icon {
+		font-size: 1.1rem;
+	}
+
+	.company-name {
+		font-family: var(--font-heading);
+		font-size: 1.15rem;
+		font-weight: 700;
+		letter-spacing: -0.03em;
+	}
+
+	@media (max-width: 560px) {
+		.trusted-section {
+			padding-bottom: 4rem;
+		}
+
+		.company-name {
+			font-size: 1rem;
+		}
+	}
+</style>

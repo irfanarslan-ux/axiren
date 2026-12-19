@@ -1,0 +1,466 @@
+---
+import HiddenUI from "./HiddenUI.astro";
+// Chapter (dark): roadmap in a rim-lit frame. Bars are positioned on a 12-week grid.
+const weeks = ["Jan", "", "", "", "Feb", "", "", "", "Mar", "", "", ""];
+const todayWeek = 6.4; // position of the "Today" line, in weeks
+
+const projects = [
+	{ name: "Brand refresh", team: "Design", start: 0, length: 4, progress: 100, tone: "violet", owners: ["SR", "MC"] },
+	{ name: "Onboarding v2", team: "Product", start: 2, length: 6, progress: 72, tone: "blue", owners: ["JL", "AN", "DB"] },
+	{ name: "Pricing experiment", team: "Growth", start: 4.5, length: 3.5, progress: 55, tone: "cyan", owners: ["OH"] },
+	{ name: "API v3", team: "Engineering", start: 5, length: 6.5, progress: 30, tone: "orange", owners: ["EC", "DB"] },
+	{ name: "Launch campaign", team: "Marketing", start: 8, length: 4, progress: 0, tone: "green", owners: ["OH", "MC"] },
+];
+
+const milestones = [
+	{ week: 4, label: "Beta" },
+	{ week: 10, label: "Launch" },
+];
+---
+
+<section class="chapter planning" id="planning" aria-labelledby="planning-title" data-flashlight>
+	<HiddenUI layout="right" />
+	<div class="container">
+		<header class="chapter-heading" data-reveal>
+			<span class="section-eyebrow">Planning</span>
+			<h2 id="planning-title">Plan the whole quarter at a glance.</h2>
+			<p>
+				Every project, owner and deadline on one living timeline. Drag to reschedule and everyone’s
+				plan updates instantly.
+			</p>
+		</header>
+
+		<div class="glow-frame planning-frame" data-reveal data-reveal-delay="2">
+			<div
+				class="glow-frame-inner roadmap"
+				role="img"
+				aria-label="Quarterly roadmap with five projects and two milestones"
+				style={`--weeks:${weeks.length}`}
+			>
+				<div class="roadmap-top" aria-hidden="true">
+					<span class="roadmap-title">Q1 Roadmap</span>
+					<span class="roadmap-tabs">
+						<span>Week</span>
+						<span class="is-active">Quarter</span>
+						<span>Year</span>
+					</span>
+				</div>
+
+				<!-- phone layout: a compact list instead of a 12-week timeline -->
+				<ul class="roadmap-list" aria-hidden="true">
+					{
+						projects.map((project) => (
+							<li class={`tone-${project.tone}`}>
+								<span class="rl-top">
+									<strong>{project.name}</strong>
+									<span class="rl-pct">{project.progress}%</span>
+								</span>
+								<span class="rl-meta">
+									{project.team} · {Math.round(project.length)} weeks · {project.owners.join(", ")}
+								</span>
+								<span class="rl-track">
+									<i style={`width:${Math.max(project.progress, 4)}%`} />
+								</span>
+							</li>
+						))
+					}
+				</ul>
+
+				<div class="roadmap-body" aria-hidden="true">
+					<div class="labels">
+						<span class="label-head">Project</span>
+						{
+							projects.map((project) => (
+								<span class="label">
+									<strong>{project.name}</strong>
+									<small>{project.team}</small>
+								</span>
+							))
+						}
+					</div>
+
+					<div class="timeline">
+						<div class="weeks">
+							{weeks.map((week) => <span>{week}</span>)}
+						</div>
+
+						<div class="grid-lines">
+							{weeks.map(() => <span />)}
+						</div>
+
+						{
+							milestones.map((m) => (
+								<span class="milestone" style={`--at:${m.week}`}>
+									<i />
+									{m.label}
+								</span>
+							))
+						}
+
+						<span class="today" style={`--at:${todayWeek}`}>
+							<em>Today</em>
+						</span>
+
+						<div class="rows">
+							{
+								projects.map((project) => (
+									<div class="row">
+										<div
+											class={`bar tone-${project.tone}`}
+											style={`--start:${project.start};--len:${project.length};--progress:${project.progress}%`}
+										>
+											<span class="bar-fill" />
+											<span class="bar-owners">
+												{project.owners.map((o) => (
+													<span>{o}</span>
+												))}
+											</span>
+											<span class="bar-pct">{project.progress}%</span>
+										</div>
+									</div>
+								))
+							}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.chapter {
+		position: relative;
+		padding-block: var(--section-spacing);
+	}
+
+	.planning-frame {
+		--glow-a: #8b5cf6;
+		--glow-b: #22d3ee;
+	}
+
+	.roadmap {
+		padding: 1.25rem 1.25rem 1.5rem;
+		background:
+			radial-gradient(ellipse 50% 60% at 100% 0%, rgba(34, 211, 238, 0.06), transparent 70%),
+			#070b14;
+	}
+
+	.roadmap-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 1.25rem;
+	}
+
+	.roadmap-title {
+		font-family: var(--font-heading);
+		font-size: 1rem;
+		font-weight: 700;
+	}
+
+	.roadmap-tabs {
+		display: inline-flex;
+		padding: 0.2rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-pill);
+		background: rgba(255, 255, 255, 0.03);
+	}
+
+	.roadmap-tabs span {
+		padding: 0.3rem 0.75rem;
+		border-radius: var(--radius-pill);
+		color: var(--color-text-muted);
+		font-size: 0.72rem;
+		font-weight: 600;
+	}
+
+	.roadmap-tabs .is-active {
+		background: rgba(255, 255, 255, 0.08);
+		color: var(--color-text);
+	}
+
+	.roadmap-body {
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1fr);
+	}
+
+	.labels {
+		display: grid;
+		grid-template-rows: 2.2rem repeat(5, 3.6rem);
+		padding-right: 1rem;
+		border-right: 1px solid var(--color-border);
+	}
+
+	.label-head {
+		color: var(--color-text-muted);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.label {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
+	.label strong {
+		font-size: 0.85rem;
+		font-weight: 600;
+	}
+
+	.label small {
+		color: var(--color-text-muted);
+		font-size: 0.7rem;
+	}
+
+	.timeline {
+		position: relative;
+		--col: calc(100% / var(--weeks));
+	}
+
+	.weeks,
+	.grid-lines {
+		display: grid;
+		grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+	}
+
+	.weeks {
+		height: 2.2rem;
+		color: var(--color-text-muted);
+		font-size: 0.72rem;
+		font-weight: 600;
+	}
+
+	.weeks span {
+		padding-left: 0.6rem;
+	}
+
+	.grid-lines {
+		position: absolute;
+		inset: 2.2rem 0 0;
+		pointer-events: none;
+	}
+
+	.grid-lines span {
+		border-left: 1px solid rgba(255, 255, 255, 0.04);
+	}
+
+	.grid-lines span:nth-child(4n + 1) {
+		border-left-color: rgba(255, 255, 255, 0.09);
+	}
+
+	.rows {
+		display: grid;
+		grid-template-rows: repeat(5, 3.6rem);
+	}
+
+	.row {
+		position: relative;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.035);
+	}
+
+	.bar {
+		--c1: #8b5cf6;
+		--c2: #a78bfa;
+		position: absolute;
+		top: 50%;
+		left: calc(var(--col) * var(--start) + 0.3rem);
+		width: calc(var(--col) * var(--len) - 0.6rem);
+		height: 2.15rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		overflow: hidden;
+		padding: 0 0.5rem;
+		border: 1px solid color-mix(in srgb, var(--c2) 45%, transparent);
+		border-radius: 0.65rem;
+		background: color-mix(in srgb, var(--c1) 16%, #0b1020);
+		transform: translateY(-50%);
+	}
+
+	.bar-fill {
+		position: absolute;
+		inset: 0 auto 0 0;
+		width: var(--progress);
+		background: linear-gradient(
+			90deg,
+			color-mix(in srgb, var(--c1) 55%, transparent),
+			color-mix(in srgb, var(--c2) 40%, transparent)
+		);
+	}
+
+	.bar-owners {
+		position: relative;
+		display: flex;
+	}
+
+	.bar-owners span {
+		display: grid;
+		width: 1.45rem;
+		height: 1.45rem;
+		margin-right: -0.35rem;
+		place-items: center;
+		border: 2px solid #0b1020;
+		border-radius: 50%;
+		background: var(--c2);
+		color: #0b1020;
+		font-size: 0.55rem;
+		font-weight: 800;
+	}
+
+	.bar-pct {
+		position: relative;
+		color: #ffffff;
+		font-size: 0.68rem;
+		font-weight: 700;
+	}
+
+	.tone-blue {
+		--c1: #3b82f6;
+		--c2: #93c5fd;
+	}
+
+	.tone-cyan {
+		--c1: #06b6d4;
+		--c2: #67e8f9;
+	}
+
+	.tone-orange {
+		--c1: #f97316;
+		--c2: #fdba74;
+	}
+
+	.tone-green {
+		--c1: #22c55e;
+		--c2: #86efac;
+	}
+
+	.today {
+		position: absolute;
+		z-index: 2;
+		top: 1.6rem;
+		bottom: -0.5rem;
+		left: calc(var(--col) * var(--at));
+		width: 2px;
+		background: linear-gradient(to bottom, #ffffff, rgba(167, 139, 250, 0.3));
+		box-shadow: 0 0 14px 2px rgba(167, 139, 250, 0.7);
+	}
+
+	.today em {
+		position: absolute;
+		top: -1.3rem;
+		left: 50%;
+		padding: 0.1rem 0.45rem;
+		border-radius: var(--radius-pill);
+		background: #ffffff;
+		color: #0b1020;
+		font-size: 0.6rem;
+		font-style: normal;
+		font-weight: 800;
+		transform: translateX(-50%);
+		white-space: nowrap;
+	}
+
+	.milestone {
+		position: absolute;
+		z-index: 1;
+		bottom: -1.45rem;
+		left: calc(var(--col) * var(--at));
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		color: var(--color-text-muted);
+		font-size: 0.65rem;
+		font-weight: 700;
+		transform: translateX(-0.35rem);
+	}
+
+	.milestone i {
+		width: 0.6rem;
+		height: 0.6rem;
+		border: 1px solid #fcd34d;
+		background: rgba(251, 191, 36, 0.25);
+		transform: rotate(45deg);
+	}
+
+	@media (max-width: 900px) {
+		.roadmap-body {
+			grid-template-columns: 8.5rem minmax(0, 1fr);
+		}
+
+		.bar-owners,
+		.bar-pct {
+			display: none;
+		}
+	}
+
+	.roadmap-list {
+		display: none;
+	}
+
+	@media (max-width: 620px) {
+		.roadmap-body,
+		.roadmap-tabs {
+			display: none;
+		}
+
+		.roadmap-list {
+			--c1: #8b5cf6;
+			--c2: #a78bfa;
+			display: grid;
+			gap: 0.6rem;
+			padding: 0;
+			margin: 0;
+			list-style: none;
+		}
+
+		.roadmap-list li {
+			display: grid;
+			gap: 0.35rem;
+			padding: 0.8rem 0.9rem;
+			border: 1px solid var(--color-border);
+			border-radius: 0.8rem;
+			background: rgba(255, 255, 255, 0.025);
+		}
+
+		.rl-top {
+			display: flex;
+			justify-content: space-between;
+			gap: 1rem;
+		}
+
+		.rl-top strong {
+			font-size: 0.9rem;
+			font-weight: 600;
+		}
+
+		.rl-pct {
+			color: var(--c2);
+			font-size: 0.8rem;
+			font-weight: 700;
+		}
+
+		.rl-meta {
+			color: var(--color-text-muted);
+			font-size: 0.75rem;
+		}
+
+		.rl-track {
+			height: 0.35rem;
+			margin-top: 0.25rem;
+			overflow: hidden;
+			border-radius: 1rem;
+			background: rgba(255, 255, 255, 0.07);
+		}
+
+		.rl-track i {
+			display: block;
+			height: 100%;
+			border-radius: inherit;
+			background: linear-gradient(90deg, var(--c1), var(--c2));
+		}
+	}
+</style>

@@ -1,0 +1,247 @@
+---
+---
+
+<section class="cta-orb-section" id="contact" aria-labelledby="cta-title">
+	<div class="container">
+		<div class="cta-panel" data-reveal>
+			<div class="streak" aria-hidden="true"></div>
+
+			<div class="lens-wrap" aria-hidden="true">
+				<div class="lens">
+					<span class="lens-glow"></span>
+					<span class="lens-ring"></span>
+					<span class="lens-body">
+						<span class="lens-inner"></span>
+						<span class="lens-shine"></span>
+						<span class="lens-mark">
+							<i></i><i></i>
+						</span>
+					</span>
+				</div>
+			</div>
+
+			<div class="cta-copy">
+				<h2 id="cta-title">Bring your team into focus.</h2>
+				<p>
+					Start free in under a minute. Import your projects, invite the team and let the busywork run itself.
+				</p>
+				<div class="cta-actions">
+					<a class="button button-primary" href="#contact" data-contact="start">
+						Start for free
+						<span aria-hidden="true">→</span>
+					</a>
+					<a class="button button-secondary" href="#contact" data-contact="demo">Book a demo</a>
+				</div>
+				<p class="cta-proof">No credit card · 14-day Pro trial · Cancel anytime</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.cta-orb-section {
+		padding-block: var(--section-spacing);
+	}
+
+	.cta-panel {
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(2rem, 5vw, 4rem);
+		min-height: 34rem;
+		padding: clamp(2.5rem, 6vw, 5rem);
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: 2rem;
+		background: #05080f;
+	}
+
+	/* diagonal light streak across the panel (huly-style) */
+	.streak {
+		position: absolute;
+		z-index: -2;
+		top: 50%;
+		left: -10%;
+		width: 130%;
+		height: 9rem;
+		background: linear-gradient(
+			90deg,
+			rgba(249, 115, 22, 0) 0%,
+			rgba(249, 115, 22, 0.55) 18%,
+			rgba(139, 92, 246, 0.35) 45%,
+			rgba(56, 189, 248, 0.18) 70%,
+			transparent 100%
+		);
+		filter: blur(40px);
+		transform: translateY(-50%) rotate(-18deg);
+	}
+
+	.lens-wrap {
+		display: grid;
+		place-items: center;
+	}
+
+	.lens {
+		position: relative;
+		width: clamp(15rem, 30vw, 24rem);
+		aspect-ratio: 1;
+	}
+
+	.lens > span {
+		position: absolute;
+		border-radius: 50%;
+	}
+
+	.lens-glow {
+		inset: -14%;
+		background: conic-gradient(
+			from 200deg,
+			transparent 0deg,
+			rgba(139, 92, 246, 0.8) 60deg,
+			rgba(56, 189, 248, 0.7) 110deg,
+			transparent 170deg,
+			transparent 230deg,
+			rgba(249, 115, 22, 0.65) 300deg,
+			transparent 350deg
+		);
+		filter: blur(40px);
+		animation: lens-spin 16s linear infinite;
+	}
+
+	.lens-ring {
+		inset: 0;
+		background: conic-gradient(
+			from 200deg,
+			rgba(139, 92, 246, 0) 0deg,
+			rgba(196, 181, 253, 1) 60deg,
+			#ffffff 90deg,
+			rgba(56, 189, 248, 1) 130deg,
+			rgba(56, 189, 248, 0) 190deg,
+			rgba(249, 115, 22, 0) 250deg,
+			rgba(249, 115, 22, 0.95) 300deg,
+			rgba(139, 92, 246, 0) 360deg
+		);
+		filter: drop-shadow(0 0 8px rgba(196, 181, 253, 0.8));
+		-webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+		mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+		animation: lens-spin 16s linear infinite;
+	}
+
+	.lens-body {
+		inset: 4px;
+		overflow: hidden;
+		background:
+			radial-gradient(circle at 50% 50%, #0b1020 0%, #0b1020 42%, #141b2e 43%, #0b1020 44%, #0b1020 62%, #161e33 63%, #070b14 64%),
+			#070b14;
+		box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9);
+	}
+
+	.lens-body > span {
+		position: absolute;
+		border-radius: 50%;
+	}
+
+	.lens-inner {
+		inset: 22%;
+		background: radial-gradient(circle at 50% 40%, rgba(99, 102, 241, 0.25), transparent 65%);
+		box-shadow:
+			inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+			inset 0 0 30px rgba(99, 102, 241, 0.25);
+	}
+
+	.lens-shine {
+		top: 8%;
+		left: 18%;
+		width: 40%;
+		height: 22%;
+		background: radial-gradient(closest-side, rgba(255, 255, 255, 0.12), transparent);
+		transform: rotate(-30deg);
+	}
+
+	/* faint NexaFlow mark in the centre of the lens */
+	.lens-mark {
+		top: 50%;
+		left: 50%;
+		width: 3.2rem;
+		height: 3.2rem;
+		border-radius: 0.9rem !important;
+		background: rgba(255, 255, 255, 0.04);
+		transform: translate(-50%, -50%);
+	}
+
+	.lens-mark i {
+		position: absolute;
+		width: 0.75rem;
+		height: 1.75rem;
+		border-radius: 1rem;
+		background: rgba(255, 255, 255, 0.35);
+		transform: rotate(35deg);
+	}
+
+	.lens-mark i:first-child {
+		top: 0.55rem;
+		left: 0.95rem;
+	}
+
+	.lens-mark i:last-child {
+		right: 0.9rem;
+		bottom: 0.5rem;
+		opacity: 0.6;
+	}
+
+	.cta-copy h2 {
+		margin-bottom: 1.1rem;
+		font-size: clamp(2.4rem, 5vw, 4rem);
+		line-height: 1.02;
+		letter-spacing: -0.05em;
+		text-wrap: balance;
+	}
+
+	.cta-copy > p:not(.cta-proof) {
+		max-width: 30rem;
+		margin-bottom: 2rem;
+		font-size: 1.05rem;
+	}
+
+	.cta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.85rem;
+	}
+
+	.cta-proof {
+		margin: 1.25rem 0 0;
+		color: var(--color-text-muted);
+		font-size: 0.8rem;
+	}
+
+	@keyframes lens-spin {
+		to {
+			transform: rotate(1turn);
+		}
+	}
+
+	@media (max-width: 860px) {
+		.cta-panel {
+			grid-template-columns: 1fr;
+			text-align: center;
+		}
+
+		.cta-copy > p:not(.cta-proof) {
+			margin-inline: auto;
+		}
+
+		.cta-actions {
+			justify-content: center;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.lens-glow,
+		.lens-ring {
+			animation: none;
+		}
+	}
+</style>

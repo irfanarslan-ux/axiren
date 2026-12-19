@@ -1,0 +1,246 @@
+---
+import { site } from "../data/site";
+
+const columns = [
+	{
+		title: "Product",
+		links: [
+			{ label: "Automation", href: "#automation" },
+			{ label: "Collaboration", href: "#collaboration" },
+			{ label: "Nexa AI", href: "#ai" },
+			{ label: "Planning", href: "#planning" },
+			{ label: "Pricing", href: "#pricing" },
+		],
+	},
+	{
+		title: "Company",
+		links: [
+			{ label: "Customer stories", href: "#reviews" },
+			{ label: "FAQ", href: "#faq" },
+			{ label: "Contact", href: "#contact", contact: "question" },
+		],
+	},
+	{
+		title: "This project",
+		links: [
+			{ label: "Case study: before & after", href: "/case-study" },
+			{ label: "Original version", href: site.beforeUrl, external: true },
+			{ label: "Source code", href: site.repoUrl, external: true },
+			{ label: site.author.hireLabel, href: site.author.hireUrl, external: true },
+		],
+	},
+];
+---
+
+<footer class="site-footer">
+	<div class="container">
+		<div class="footer-top">
+			<div class="footer-brand-col">
+				<a class="footer-brand" href="/" aria-label="NexaFlow home">
+					<span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+					<span>NexaFlow</span>
+				</a>
+				<p>One calm place to plan, automate and ship your team’s work.</p>
+			</div>
+
+			<nav class="footer-cols" aria-label="Footer">
+				{
+					columns.map((column) => (
+						<div>
+							<h2>{column.title}</h2>
+							<ul>
+								{column.links.map((link) => (
+									<li>
+										<a
+											href={link.href}
+											{...("external" in link && link.external
+												? { target: "_blank", rel: "noreferrer" }
+												: {})}
+											{...("contact" in link ? { "data-contact": link.contact } : {})}
+										>
+											{link.label}
+										</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+			</nav>
+		</div>
+
+		<div class="footer-bottom">
+			<p>
+				© {new Date().getFullYear()} NexaFlow is a fictional product. Designed and built by{" "}
+				<a href={site.author.hireUrl} target="_blank" rel="noreferrer">{site.author.name}</a>.
+			</p>
+			<a class="back-to-top" href="#main-content">Back to top ↑</a>
+		</div>
+	</div>
+
+	<div class="wordmark" aria-hidden="true">NexaFlow</div>
+</footer>
+
+<style>
+	.site-footer {
+		position: relative;
+		overflow: hidden;
+		padding-top: clamp(3.5rem, 7vw, 5.5rem);
+		border-top: 1px solid var(--color-border);
+		background: radial-gradient(ellipse 60% 100% at 50% 100%, rgba(99, 102, 241, 0.12), transparent 70%);
+	}
+
+	.footer-top {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+		gap: 3rem;
+	}
+
+	.footer-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.65rem;
+		font-family: var(--font-heading);
+		font-size: 1.15rem;
+		font-weight: 800;
+		letter-spacing: -0.035em;
+	}
+
+	.brand-mark {
+		position: relative;
+		display: grid;
+		width: 2rem;
+		height: 2rem;
+		overflow: hidden;
+		border-radius: 0.65rem;
+		background: var(--gradient-primary);
+	}
+
+	.brand-mark span {
+		position: absolute;
+		width: 0.45rem;
+		height: 1.1rem;
+		border-radius: var(--radius-pill);
+		background: #ffffff;
+		transform: rotate(35deg);
+	}
+
+	.brand-mark span:first-child {
+		top: 0.36rem;
+		left: 0.62rem;
+	}
+
+	.brand-mark span:last-child {
+		right: 0.58rem;
+		bottom: 0.34rem;
+		opacity: 0.72;
+	}
+
+	.footer-brand-col p {
+		max-width: 20rem;
+		margin: 1rem 0 0;
+		font-size: 0.92rem;
+	}
+
+	.footer-cols {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2rem;
+	}
+
+	.footer-cols h2 {
+		margin: 0 0 1rem;
+		color: var(--color-text);
+		font-family: var(--font-body);
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0;
+	}
+
+	.footer-cols ul {
+		display: grid;
+		gap: 0.7rem;
+		padding: 0;
+		margin: 0;
+		list-style: none;
+	}
+
+	.footer-cols a {
+		color: var(--color-text-muted);
+		font-size: 0.88rem;
+		transition: color 160ms ease;
+	}
+
+	.footer-cols a:hover {
+		color: var(--color-text);
+	}
+
+	.footer-bottom {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: clamp(3rem, 6vw, 4.5rem);
+		padding-block: 1.5rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.footer-bottom p {
+		margin: 0;
+		font-size: 0.8rem;
+	}
+
+	.footer-bottom p a {
+		color: var(--color-text-soft);
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-color: rgba(167, 139, 250, 0.5);
+		text-underline-offset: 3px;
+	}
+
+	.back-to-top {
+		color: var(--color-text-muted);
+		font-size: 0.8rem;
+		font-weight: 600;
+	}
+
+	.back-to-top:hover {
+		color: var(--color-text);
+	}
+
+	/* oversized faded wordmark along the bottom edge */
+	.wordmark {
+		margin-top: 0.5rem;
+		margin-bottom: -0.18em;
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0));
+		color: transparent;
+		-webkit-background-clip: text;
+		background-clip: text;
+		font-family: var(--font-heading);
+		font-size: clamp(5rem, 19vw, 17rem);
+		font-weight: 800;
+		line-height: 1;
+		letter-spacing: -0.06em;
+		text-align: center;
+		white-space: nowrap;
+		user-select: none;
+		pointer-events: none;
+	}
+
+	@media (max-width: 860px) {
+		.footer-top {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.footer-cols {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.footer-cols > div:last-child {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

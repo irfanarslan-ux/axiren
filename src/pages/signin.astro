@@ -1,0 +1,385 @@
+---
+/**
+ * Demo sign-in page. NexaFlow is fictional, so nothing is ever sent or stored:
+ * submitting shows a friendly explanation instead. Kept out of search results.
+ */
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Sign in — NexaFlow" description="Sign in to your NexaFlow workspace." noindex>
+	<main id="main-content" class="auth">
+		<div class="auth-beam" aria-hidden="true">
+			<span class="auth-core"></span>
+			<span class="auth-glow"></span>
+		</div>
+
+		<a class="auth-home" href="/">← Back to NexaFlow</a>
+
+		<section class="auth-card" aria-labelledby="signin-title">
+			<a class="auth-logo" href="/" aria-label="NexaFlow home">
+				<span class="mark" aria-hidden="true"><span></span><span></span></span>
+			</a>
+			<h1 id="signin-title">Welcome back</h1>
+			<p class="auth-sub">Sign in to your NexaFlow workspace.</p>
+
+			<button type="button" class="auth-sso" data-demo-signin>
+				<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+					<circle cx="8" cy="15" r="4" />
+					<path d="m10.8 12.2 8.2-8.2M16 7l2.5 2.5M14 9l2 2" />
+				</svg>
+				Continue with SSO
+			</button>
+
+			<div class="auth-divider"><span>or with email</span></div>
+
+			<form class="auth-form" novalidate data-signin-form>
+				<label class="auth-field">
+					<span>Work email</span>
+					<input name="email" type="email" autocomplete="username" required aria-describedby="signin-email-err" />
+					<small class="auth-error" id="signin-email-err"></small>
+				</label>
+				<label class="auth-field">
+					<span class="auth-label-row">Password <a href="/signin" data-demo-signin>Forgot password?</a></span>
+					<input name="password" type="password" autocomplete="current-password" required aria-describedby="signin-pass-err" />
+					<small class="auth-error" id="signin-pass-err"></small>
+				</label>
+				<button type="submit" class="button button-primary auth-submit">Sign in</button>
+			</form>
+
+			<div class="auth-notice" role="status" data-signin-notice hidden>
+				<strong>This is a demo workspace.</strong>
+				<p>
+					NexaFlow is a fictional product built as a portfolio piece, so there's no account to sign in to.
+					Nothing you typed was sent or stored.
+				</p>
+				<a class="button button-secondary" href="/?contact=start">Join the waitlist instead</a>
+			</div>
+
+			<p class="auth-switch">New to NexaFlow? <a href="/?contact=start">Start for free</a></p>
+		</section>
+
+		<p class="auth-legal">Demo workspace · nothing you enter here is sent or stored</p>
+	</main>
+</Layout>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>("[data-signin-form]");
+	const notice = document.querySelector<HTMLElement>("[data-signin-notice]");
+
+	function showNotice() {
+		if (!form || !notice) return;
+		(form.elements.namedItem("password") as HTMLInputElement).value = "";
+		notice.hidden = false;
+		notice.querySelector<HTMLElement>("a")?.focus();
+	}
+
+	document.querySelectorAll<HTMLElement>("[data-demo-signin]").forEach((el) =>
+		el.addEventListener("click", (event) => {
+			event.preventDefault();
+			showNotice();
+		}),
+	);
+
+	form?.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const email = form.elements.namedItem("email") as HTMLInputElement;
+		const password = form.elements.namedItem("password") as HTMLInputElement;
+		const emailErr = document.querySelector<HTMLElement>("#signin-email-err")!;
+		const passErr = document.querySelector<HTMLElement>("#signin-pass-err")!;
+
+		const emailMsg = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()) ? "Enter a valid email address." : "";
+		const passMsg = password.value.length < 1 ? "Enter your password." : "";
+		emailErr.textContent = emailMsg;
+		passErr.textContent = passMsg;
+		email.setAttribute("aria-invalid", String(Boolean(emailMsg)));
+		password.setAttribute("aria-invalid", String(Boolean(passMsg)));
+
+		if (emailMsg || passMsg) {
+			(emailMsg ? email : password).focus();
+			return;
+		}
+		showNotice();
+	});
+</script>
+
+<style>
+	.auth {
+		position: relative;
+		display: grid;
+		min-height: 100dvh;
+		place-items: center;
+		align-content: center;
+		gap: 1.5rem;
+		padding: 5rem 1rem 3rem;
+		overflow: hidden;
+	}
+
+	.auth-beam {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		width: 0;
+		height: 46%;
+		pointer-events: none;
+	}
+
+	.auth-core {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 2px;
+		height: 100%;
+		background: linear-gradient(to top, #fff, rgba(167, 139, 250, 0));
+		box-shadow:
+			0 0 12px 2px rgba(196, 181, 253, 0.8),
+			0 0 50px 10px rgba(99, 102, 241, 0.35);
+		transform: translateX(-50%);
+	}
+
+	.auth-glow {
+		position: absolute;
+		left: 0;
+		bottom: -6rem;
+		width: 40rem;
+		height: 12rem;
+		border-radius: 50%;
+		background: radial-gradient(closest-side, rgba(196, 181, 253, 0.35), rgba(99, 102, 241, 0.12) 50%, transparent);
+		transform: translateX(-50%);
+	}
+
+	.auth-home {
+		position: absolute;
+		top: 1.5rem;
+		left: 1.5rem;
+		color: var(--color-text-muted);
+		font-size: 0.88rem;
+		font-weight: 600;
+	}
+
+	.auth-home:hover {
+		color: var(--color-text);
+	}
+
+	.auth-card {
+		position: relative;
+		width: min(26rem, 100%);
+		padding: clamp(1.75rem, 5vw, 2.5rem);
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		border-radius: 1.5rem;
+		background:
+			radial-gradient(ellipse 80% 40% at 50% 0%, rgba(139, 92, 246, 0.16), transparent 70%),
+			#0a0f1c;
+		box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55);
+		text-align: center;
+		z-index: 1;
+	}
+
+	.auth-logo {
+		display: inline-block;
+		margin-bottom: 1.2rem;
+	}
+
+	.mark {
+		position: relative;
+		display: block;
+		width: 2.8rem;
+		height: 2.8rem;
+		overflow: hidden;
+		border-radius: 0.85rem;
+		background: var(--gradient-primary);
+		box-shadow: 0 0 34px rgba(139, 92, 246, 0.5);
+	}
+
+	.mark span {
+		position: absolute;
+		width: 0.62rem;
+		height: 1.5rem;
+		border-radius: 1rem;
+		background: #fff;
+		transform: rotate(35deg);
+	}
+
+	.mark span:first-child {
+		top: 0.5rem;
+		left: 0.85rem;
+	}
+
+	.mark span:last-child {
+		right: 0.8rem;
+		bottom: 0.47rem;
+		opacity: 0.72;
+	}
+
+	.auth-card h1 {
+		margin: 0 0 0.4rem;
+		font-size: 1.85rem;
+		letter-spacing: -0.04em;
+	}
+
+	.auth-sub {
+		margin: 0 0 1.6rem;
+		font-size: 0.95rem;
+	}
+
+	.auth-sso {
+		display: flex;
+		width: 100%;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		min-height: 2.9rem;
+		border: 1px solid rgba(255, 255, 255, 0.14);
+		border-radius: 0.8rem;
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--color-text);
+		font-weight: 600;
+		transition:
+			background-color 160ms ease,
+			border-color 160ms ease;
+	}
+
+	.auth-sso:hover {
+		border-color: rgba(255, 255, 255, 0.24);
+		background: rgba(255, 255, 255, 0.07);
+	}
+
+	.auth-sso svg {
+		width: 1.1rem;
+		height: 1.1rem;
+	}
+
+	.auth-divider {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		margin: 1.3rem 0;
+		color: var(--color-text-muted);
+		font-size: 0.75rem;
+	}
+
+	.auth-divider::before,
+	.auth-divider::after {
+		flex: 1;
+		height: 1px;
+		background: var(--color-border);
+		content: "";
+	}
+
+	.auth-form {
+		display: grid;
+		gap: 1rem;
+		text-align: left;
+	}
+
+	.auth-field {
+		display: grid;
+		gap: 0.4rem;
+	}
+
+	.auth-field > span {
+		color: var(--color-text-soft);
+		font-size: 0.8rem;
+		font-weight: 600;
+	}
+
+	.auth-label-row {
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.auth-label-row a {
+		color: var(--color-text-muted);
+		font-weight: 500;
+	}
+
+	.auth-label-row a:hover {
+		color: var(--color-text);
+	}
+
+	.auth-field input {
+		width: 100%;
+		padding: 0.75rem 0.9rem;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		border-radius: 0.75rem;
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--color-text);
+		font: inherit;
+		transition:
+			border-color 160ms ease,
+			box-shadow 160ms ease;
+	}
+
+	.auth-field input:focus {
+		border-color: rgba(167, 139, 250, 0.7);
+		outline: none;
+		box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.18);
+	}
+
+	.auth-field [aria-invalid="true"] {
+		border-color: rgba(251, 113, 133, 0.8);
+	}
+
+	.auth-error {
+		color: #fda4af;
+		font-size: 0.75rem;
+	}
+
+	.auth-error:empty {
+		display: none;
+	}
+
+	.auth-submit {
+		width: 100%;
+		margin-top: 0.3rem;
+	}
+
+	.auth-notice {
+		display: grid;
+		gap: 0.6rem;
+		margin-top: 1.2rem;
+		padding: 1rem;
+		border: 1px solid rgba(251, 191, 36, 0.3);
+		border-radius: 0.9rem;
+		background: rgba(251, 191, 36, 0.06);
+		text-align: left;
+	}
+
+	.auth-notice[hidden] {
+		display: none;
+	}
+
+	.auth-notice strong {
+		color: #fde68a;
+		font-size: 0.9rem;
+	}
+
+	.auth-notice p {
+		margin: 0;
+		font-size: 0.85rem;
+	}
+
+	.auth-notice .button {
+		width: 100%;
+		min-height: 2.6rem;
+	}
+
+	.auth-switch {
+		margin: 1.4rem 0 0;
+		font-size: 0.88rem;
+	}
+
+	.auth-switch a {
+		color: var(--color-text);
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-color: rgba(167, 139, 250, 0.6);
+		text-underline-offset: 3px;
+	}
+
+	.auth-legal {
+		position: relative;
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: 0.75rem;
+	}
+</style>

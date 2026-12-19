@@ -1,0 +1,37 @@
+---
+/**
+ * Interactive NexaFlow demo in the hero. The first frame is rendered here at
+ * build time (works without JS); src/scripts/demo/app.ts makes it live.
+ */
+import "../styles/demo-app.css";
+import { createState, renderAI, renderMain, renderSide } from "../scripts/demo/views";
+
+const state = createState();
+---
+
+<div class="nf-demo">
+	<p class="nf-try" aria-hidden="true">
+		<span class="nf-try-dot"></span>
+		Live demo · click, drag and explore
+	</p>
+
+	<div class="nf-app" data-demo data-view="project" aria-label="Interactive NexaFlow demo" role="region">
+		<aside class="nf-side" data-region="side"><Fragment set:html={renderSide(state)} /></aside>
+		<section class="nf-main" data-region="main"><Fragment set:html={renderMain(state)} /></section>
+		<aside class="nf-ai" data-region="ai" aria-label="Nexa AI"><Fragment set:html={renderAI(state)} /></aside>
+		<div class="nf-overlay" data-region="overlay"></div>
+		<div class="nf-toasts" data-region="toasts" aria-live="polite"></div>
+	</div>
+
+	<a class="nf-call" href="#collaboration">
+		<span class="nf-live"></span>
+		Sprint planning is live
+		<span class="nf-call-faces" aria-hidden="true"><i>MC</i><i>JL</i><i>SR</i></span>
+	</a>
+</div>
+
+<script>
+	import { mountDemo } from "../scripts/demo/app";
+
+	document.querySelectorAll<HTMLElement>("[data-demo]").forEach((root) => mountDemo(root));
+</script>

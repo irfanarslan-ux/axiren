@@ -1,0 +1,22 @@
+/*
+ * Tailwind v4 without its "preflight" reset, so it never fights the hand-written
+ * design system in global.css. Utilities are available to React islands
+ * (and to any 21st.dev / shadcn component pasted into src/components/ui).
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../components";
+@source "../pages";
+
+@theme {
+	--color-nf-bg: #070b14;
+	--color-nf-surface: #0c1220;
+	--color-nf-primary: #8b5cf6;
+	--color-nf-primary-light: #a78bfa;
+	--color-nf-secondary: #38bdf8;
+	--color-nf-accent: #22d3ee;
+	--font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Manrope Variable", "Inter Variable", ui-sans-serif, sans-serif;
+}

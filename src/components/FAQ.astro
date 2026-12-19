@@ -1,0 +1,242 @@
+---
+
+const faqs = [
+	{
+		q: "Is NexaFlow a good fit for a small team?",
+		a: "Yes. Starter is free for up to five people and covers boards, timelines and comments. Most teams move to Pro when they want automations and Nexa AI.",
+	},
+	{
+		q: "Can we bring our work over from other tools?",
+		a: "Guided imports bring in projects, tasks, owners, dates and comments, so you don't rebuild anything by hand. Most teams are fully moved in an afternoon.",
+	},
+	{
+		q: "What does Nexa AI do with our data?",
+		a: "Nexa AI only reads what each person already has access to, and your workspace data is never used to train models. You can turn it off per workspace at any time.",
+	},
+	{
+		q: "Can we change plans later?",
+		a: "Any time. Upgrades take effect immediately, downgrades at the end of the billing period, and yearly plans can switch to monthly at renewal.",
+	},
+	{
+		q: "Does it work for remote and async teams?",
+		a: "That's what it's built for: shared timelines, written updates, recorded calls with AI notes, and clear owners, so nobody needs a meeting to know what's next.",
+	},
+	{
+		q: "Is NexaFlow a real product?",
+		a: "No — NexaFlow is a fictional product, designed and built as a portfolio piece. The interface, copy and interactions show what a premium SaaS landing page can be.",
+	},
+];
+---
+
+<section class="faq chapter" id="faq" aria-labelledby="faq-title">
+	<div class="container faq-layout">
+		<header class="chapter-heading faq-intro" data-reveal>
+			<span class="section-eyebrow">FAQ</span>
+			<h2 id="faq-title">Questions, answered.</h2>
+			<p>
+				Can't find what you need?{" "}
+				<a href="#contact" data-contact="question">Write to the team</a>{" "}
+				— a real person replies within a day.
+			</p>
+		</header>
+
+		<div class="faq-list" data-reveal data-reveal-delay="2">
+			{
+				faqs.map((faq, index) => (
+					<div class="faq-item">
+						<h3>
+							<button
+								type="button"
+								aria-expanded="false"
+								aria-controls={`faq-panel-${index}`}
+								id={`faq-button-${index}`}
+								data-faq-button
+							>
+								<span>{faq.q}</span>
+								<span class="faq-icon" aria-hidden="true" />
+							</button>
+						</h3>
+						<div
+							class="faq-panel"
+							id={`faq-panel-${index}`}
+							role="region"
+							aria-labelledby={`faq-button-${index}`}
+						>
+							<div class="faq-panel-inner">
+								<p>{faq.a}</p>
+							</div>
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>("[data-faq-button]").forEach((button) => {
+		button.addEventListener("click", () => {
+			const open = button.getAttribute("aria-expanded") === "true";
+			button.setAttribute("aria-expanded", String(!open));
+		});
+	});
+</script>
+
+<style>
+	.chapter {
+		position: relative;
+		padding-block: var(--section-spacing);
+	}
+
+	.faq-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+		align-items: start;
+		gap: clamp(2.5rem, 7vw, 7rem);
+	}
+
+	.faq-intro {
+		position: sticky;
+		top: 7.5rem;
+		margin-bottom: 0;
+	}
+
+	.faq-intro a {
+		color: var(--color-text);
+		text-decoration: underline;
+		text-decoration-color: rgba(167, 139, 250, 0.6);
+		text-underline-offset: 3px;
+	}
+
+	.faq-list {
+		border-top: 1px solid var(--color-border);
+	}
+
+	.faq-item {
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.faq-item h3 {
+		margin: 0;
+	}
+
+	.faq-item button {
+		display: flex;
+		width: 100%;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: 1.4rem 0.25rem;
+		background: transparent;
+		color: var(--color-text);
+		font-family: var(--font-heading);
+		font-size: clamp(1rem, 1.6vw, 1.12rem);
+		font-weight: 600;
+		letter-spacing: -0.015em;
+		text-align: left;
+	}
+
+	.faq-item button:hover {
+		color: #ffffff;
+	}
+
+	/* plus that turns into a minus */
+	.faq-icon {
+		position: relative;
+		width: 1.9rem;
+		height: 1.9rem;
+		flex-shrink: 0;
+		border: 1px solid var(--color-border-strong);
+		border-radius: 50%;
+		transition:
+			background-color 200ms ease,
+			border-color 200ms ease;
+	}
+
+	.faq-icon::before,
+	.faq-icon::after {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 0.7rem;
+		height: 1.5px;
+		border-radius: 2px;
+		background: currentColor;
+		content: "";
+		transform: translate(-50%, -50%);
+		transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.faq-icon::after {
+		transform: translate(-50%, -50%) rotate(90deg);
+	}
+
+	[aria-expanded="true"] .faq-icon {
+		border-color: rgba(167, 139, 250, 0.5);
+		background: rgba(139, 92, 246, 0.14);
+	}
+
+	[aria-expanded="true"] .faq-icon::after {
+		transform: translate(-50%, -50%) rotate(0deg);
+	}
+
+	/* smooth height animation without measuring */
+	/* answers are open by default; collapse only once JS is running */
+	.faq-panel {
+		display: grid;
+		grid-template-rows: 1fr;
+	}
+
+	:global(.motion-ready) .faq-panel {
+		grid-template-rows: 0fr;
+		transition: grid-template-rows 400ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	:global(.motion-ready) .faq-item:has([aria-expanded="true"]) .faq-panel {
+		grid-template-rows: 1fr;
+	}
+
+	.faq-panel-inner {
+		overflow: hidden;
+	}
+
+	:global(.motion-ready) .faq-panel-inner {
+		visibility: hidden;
+		transition: visibility 0s linear 400ms;
+	}
+
+	:global(.motion-ready) .faq-item:has([aria-expanded="true"]) .faq-panel-inner {
+		visibility: visible;
+		transition-delay: 0s;
+	}
+
+	.faq-panel p {
+		max-width: 38rem;
+		margin: 0;
+		padding: 0 3rem 1.5rem 0.25rem;
+		color: var(--color-text-muted);
+		line-height: 1.75;
+	}
+
+	@media (max-width: 860px) {
+		.faq-layout {
+			grid-template-columns: 1fr;
+		}
+
+		.faq-intro {
+			position: static;
+		}
+
+		.faq-panel p {
+			padding-right: 0.25rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.faq-panel,
+		.faq-icon::before,
+		.faq-icon::after {
+			transition: none;
+		}
+	}
+</style>

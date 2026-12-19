@@ -1,0 +1,258 @@
+---
+import HiddenUI from "./HiddenUI.astro";
+
+// Wall of reviews: two rows drifting in opposite directions, pause on hover.
+const reviews = [
+	{
+		quote: "The automation builder saves our account managers hours every week. Every client gets onboarded the same reliable way.",
+		name: "Daniel Brooks",
+		role: "Founder, Brightline Studio",
+		initials: "DB",
+		metric: "11 hrs saved weekly",
+		tone: "violet",
+	},
+	{
+		quote: "Product, design and engineering finally work from one source of truth. Launches feel calm and controlled now.",
+		name: "Sophia Rahman",
+		role: "VP of Product, Lumina Systems",
+		initials: "SR",
+		metric: "41% fewer missed deadlines",
+		tone: "blue",
+	},
+	{
+		quote: "Clean enough for new hires to get on day one, powerful enough for the workflows our leadership team needs.",
+		name: "Marcus Reed",
+		role: "People Director, Vertex Group",
+		initials: "MR",
+		metric: "2-day onboarding",
+		tone: "orange",
+	},
+	{
+		quote: "Nexa AI turns long project threads into clear summaries and action items. It's the most-used part of our day.",
+		name: "Olivia Hart",
+		role: "Marketing Lead, Aperture Media",
+		initials: "OH",
+		metric: "6.5 hrs saved per campaign",
+		tone: "green",
+	},
+	{
+		quote: "We see the whole business without extra reporting meetings. The dashboards show exactly where help is needed.",
+		name: "Ethan Cole",
+		role: "COO, CloudPeak",
+		initials: "EC",
+		metric: "4× faster reporting",
+		tone: "violet",
+	},
+	{
+		quote: "Moving from three tools to one took an afternoon. The import kept every owner, date and comment intact.",
+		name: "Priya Nair",
+		role: "Operations Manager, Helix",
+		initials: "PN",
+		metric: "3 tools → 1",
+		tone: "blue",
+	},
+	{
+		quote: "The roadmap view replaced our weekly status deck. Everyone can see what's late before it becomes a problem.",
+		name: "Lucas Moreau",
+		role: "Head of Engineering, Orbit",
+		initials: "LM",
+		metric: "No more status decks",
+		tone: "orange",
+	},
+	{
+		quote: "Meeting notes write themselves and land as tasks with owners. Follow-ups simply stopped slipping.",
+		name: "Hana Sato",
+		role: "Program Lead, Northstar Labs",
+		initials: "HS",
+		metric: "0 dropped follow-ups",
+		tone: "green",
+	},
+];
+
+const rows = [reviews.slice(0, 4), reviews.slice(4)];
+---
+
+<section class="reviews" id="reviews" aria-labelledby="reviews-title" data-flashlight>
+	<HiddenUI layout="left" />
+
+	<div class="container">
+		<header class="chapter-heading is-center" data-reveal>
+			<span class="section-eyebrow">Loved by modern teams</span>
+			<h2 id="reviews-title">Teams that switched never looked back.</h2>
+			<p>4.9 out of 5 from more than 1,200 reviews.</p>
+		</header>
+	</div>
+
+	<div class="review-rows" data-reveal data-reveal-delay="2">
+		{
+			rows.map((row, rowIndex) => (
+				<div class:list={["marquee", "review-marquee", { "is-reverse": rowIndex === 1 }]}>
+					{[0, 1, 2].map((copy) => (
+						<ul class="marquee-track" aria-hidden={copy > 0 ? "true" : undefined}>
+							{row.map((review) => (
+								<li class="review-card">
+									<span class="stars" role="img" aria-label="5 out of 5 stars">
+										★★★★★
+									</span>
+									<blockquote>
+										<p>{review.quote}</p>
+									</blockquote>
+									<span class="metric">{review.metric}</span>
+									<footer>
+										<span class={`avatar tone-${review.tone}`} aria-hidden="true">
+											{review.initials}
+										</span>
+										<span>
+											<strong>{review.name}</strong>
+											<small>{review.role}</small>
+										</span>
+									</footer>
+								</li>
+							))}
+						</ul>
+					))}
+				</div>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.reviews {
+		position: relative;
+		padding-block: 0 var(--section-spacing);
+		overflow: hidden;
+	}
+
+	.review-rows {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		gap: 1rem;
+	}
+
+	.review-marquee {
+		--marquee-gap: 1rem;
+		--marquee-speed: 70s;
+		-webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+		mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+	}
+
+	.review-marquee.is-reverse .marquee-track {
+		animation-direction: reverse;
+	}
+
+	.review-marquee .marquee-track {
+		align-items: stretch;
+		justify-content: flex-start;
+		min-width: max-content;
+		padding: 0;
+		margin: 0;
+		list-style: none;
+	}
+
+	.review-card {
+		display: flex;
+		flex-direction: column;
+		width: 22rem;
+		padding: 1.35rem;
+		border: 1px solid var(--color-border);
+		border-radius: 1.25rem;
+		background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+		transition:
+			border-color 200ms ease,
+			background-color 200ms ease;
+	}
+
+	.review-card:hover {
+		border-color: rgba(167, 139, 250, 0.35);
+	}
+
+	.stars {
+		color: #fbbf24;
+		font-size: 0.8rem;
+		letter-spacing: 0.1em;
+	}
+
+	blockquote {
+		margin: 0.85rem 0 1rem;
+	}
+
+	blockquote p {
+		margin: 0;
+		color: var(--color-text-soft);
+		font-size: 0.92rem;
+		line-height: 1.65;
+	}
+
+	.metric {
+		align-self: flex-start;
+		margin-top: auto;
+		padding: 0.3rem 0.65rem;
+		border: 1px solid rgba(167, 139, 250, 0.25);
+		border-radius: var(--radius-pill);
+		background: rgba(139, 92, 246, 0.1);
+		color: #c4b5fd;
+		font-size: 0.72rem;
+		font-weight: 700;
+	}
+
+	footer {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+		margin-top: 1rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.avatar {
+		display: grid;
+		width: 2.4rem;
+		height: 2.4rem;
+		flex-shrink: 0;
+		place-items: center;
+		border-radius: 50%;
+		color: #ffffff;
+		font-size: 0.72rem;
+		font-weight: 800;
+	}
+
+	.tone-violet {
+		background: linear-gradient(145deg, #8b5cf6, #6366f1);
+	}
+
+	.tone-blue {
+		background: linear-gradient(145deg, #0ea5e9, #22d3ee);
+	}
+
+	.tone-orange {
+		background: linear-gradient(145deg, #f97316, #fb7185);
+	}
+
+	.tone-green {
+		background: linear-gradient(145deg, #16a34a, #14b8a6);
+	}
+
+	footer strong {
+		display: block;
+		font-size: 0.85rem;
+	}
+
+	footer small {
+		color: var(--color-text-muted);
+		font-size: 0.72rem;
+	}
+
+	@media (max-width: 560px) {
+		.review-card {
+			width: 18rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.review-marquee {
+			overflow-x: auto;
+		}
+	}
+</style>

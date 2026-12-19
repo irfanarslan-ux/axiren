@@ -1,0 +1,1094 @@
+---
+import { existsSync } from "node:fs";
+import HiddenUI from "./HiddenUI.astro";
+import HeroProduct from "./HeroProduct.astro";
+
+// Drop-in media from Google Flow (see SHOTLIST.md). If the files exist in
+// public/media they replace the CSS light beam automatically at build time.
+const heroVideo = existsSync("public/media/hero-beam.mp4");
+const heroPoster = existsSync("public/media/hero-beam.jpg");
+const hasHeroMedia = heroVideo || heroPoster;
+
+// Rising sparks around the light pillar (deterministic so builds are stable).
+const sparks = Array.from({ length: 16 }, (_, i) => {
+	const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+	return {
+		x: (r(1) - 0.5) * 7, // rem offset from the core
+		dx: (r(2) - 0.5) * 3,
+		size: 2 + Math.round(r(3) * 2),
+		duration: 3.2 + r(4) * 3.2,
+		delay: -r(5) * 6,
+	};
+});
+
+
+---
+
+<section
+	class:list={["hero", { "hero--has-media": hasHeroMedia }]}
+	aria-labelledby="hero-title"
+	data-tilt-area
+	data-flashlight
+>
+	<HiddenUI layout="hero" />
+	{
+		hasHeroMedia && (
+			<div class="hero-media" aria-hidden="true">
+				{heroVideo ? (
+					<video
+						autoplay
+						muted
+						loop
+						playsinline
+						preload="metadata"
+						poster={heroPoster ? "/media/hero-beam.jpg" : undefined}
+					>
+						<source src="/media/hero-beam.mp4" type="video/mp4" />
+					</video>
+				) : (
+					<img src="/media/hero-beam.jpg" alt="" loading="eager" decoding="async" />
+				)}
+			</div>
+		)
+	}
+
+	<div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+	<div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+	<div class="hero-grid" aria-hidden="true"></div>
+
+	<div class="container hero-container">
+		<div class="hero-content">
+			<a class="hero-badge" href="#ai" data-reveal>
+				<span class="badge-icon" aria-hidden="true">
+					<svg viewBox="0 0 20 20" fill="none">
+						<path
+							d="m10 2 1.35 4.2L15.5 7.5l-4.15 1.3L10 13l-1.35-4.2L4.5 7.5l4.15-1.3L10 2Z"
+							fill="currentColor"
+						></path>
+						<path
+							d="m15.5 12 .7 2.15 2.15.7-2.15.7-.7 2.15-.7-2.15-2.15-.7 2.15-.7.7-2.15Z"
+							fill="currentColor"
+						></path>
+					</svg>
+				</span>
+
+				<span>New: Nexa AI writes your status updates</span>
+
+				<svg
+					class="badge-arrow"
+					aria-hidden="true"
+					viewBox="0 0 20 20"
+					fill="none"
+				>
+					<path
+						d="M4.5 10h11M11.5 6l4 4-4 4"
+						stroke="currentColor"
+						stroke-width="1.7"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					></path>
+				</svg>
+			</a>
+
+			<h1 id="hero-title" data-split-words>Bring your team’s <span>best work</span> into focus.</h1>
+
+			<p class="hero-description" data-reveal data-reveal-delay="4">
+				Plan the work, automate the busywork and let AI keep everyone in sync, all in one calm workspace.
+			</p>
+
+			<div class="hero-actions" data-reveal data-reveal-delay="5">
+				<a class="button button-primary hero-primary-button" href="#contact" data-contact="start">
+					Start for free
+
+					<svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+						<path
+							d="M4.25 10h11.5M11.75 5.75 16 10l-4.25 4.25"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						></path>
+					</svg>
+				</a>
+
+				<a class="button button-secondary hero-secondary-button" href="#automation">
+					<span class="play-icon" aria-hidden="true">
+						<svg viewBox="0 0 20 20" fill="none">
+							<path
+								d="m7.25 5.75 6.25 4.25-6.25 4.25v-8.5Z"
+								fill="currentColor"
+							></path>
+						</svg>
+					</span>
+
+					See how it works
+				</a>
+			</div>
+
+			<div class="hero-proof" role="group" aria-label="NexaFlow customer rating" data-reveal data-reveal-delay="6">
+				<div class="avatar-group" aria-hidden="true">
+					<span>AR</span>
+					<span>JM</span>
+					<span>NK</span>
+					<span>SL</span>
+				</div>
+
+				<div class="proof-copy">
+					<div class="stars" aria-hidden="true">★★★★★</div>
+					<p>Rated 4.9 by 4,000+ teams</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="hero-stage">
+		<div class="hero-beam" aria-hidden="true">
+			<span class="beam-nebula beam-nebula-a"></span>
+			<span class="beam-nebula beam-nebula-b"></span>
+			<span class="beam-column"></span>
+			<span class="beam-bell beam-bell-wide"></span>
+			<span class="beam-bell beam-bell-mid"></span>
+			<span class="beam-bell beam-bell-tight"></span>
+			<span class="beam-swirl">
+				<i class="strand strand-back"></i>
+				<i class="strand strand-front"></i>
+			</span>
+			<span class="beam-core"></span>
+			<span class="beam-ring">
+				<b class="ring-base"></b>
+				<b class="ring-spin"></b>
+			</span>
+			<span class="beam-wave wave-1"></span>
+			<span class="beam-wave wave-2"></span>
+			<span class="beam-wave wave-3"></span>
+			<span class="beam-sparks">
+				{
+					sparks.map((spark) => (
+						<i
+							style={`--x:${spark.x.toFixed(2)}rem;--dx:${spark.dx.toFixed(2)}rem;--s:${spark.size}px;--d:${spark.duration.toFixed(2)}s;--delay:${spark.delay.toFixed(2)}s`}
+						/>
+					))
+				}
+			</span>
+		</div>
+
+		<div
+			class="hero-visual"
+			role="group"
+			aria-label="NexaFlow application dashboard preview"
+			data-reveal
+			data-reveal-delay="3"
+		>
+			<div class="hero-horizon" aria-hidden="true"></div>
+			<div class="hero-spill" aria-hidden="true"></div>
+
+			<div class="product-wrap">
+				<HeroProduct />
+			</div>
+		</div>
+		</div>
+	</div>
+
+	<div class="hero-bottom-fade" aria-hidden="true"></div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		isolation: isolate;
+		min-height: 100vh;
+		padding: clamp(8.5rem, 12vw, 10.5rem) 0 7rem;
+		overflow: hidden;
+	}
+
+	.hero-container {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(36rem, 1.35fr);
+		align-items: center;
+		gap: clamp(3.5rem, 7vw, 7rem);
+	}
+
+	.hero-content {
+		max-width: 650px;
+	}
+
+	.hero-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.45rem 0.75rem 0.45rem 0.55rem;
+		margin-bottom: 1.75rem;
+		border: 1px solid rgba(167, 139, 250, 0.23);
+		border-radius: var(--radius-pill);
+		background: rgba(139, 92, 246, 0.08);
+		color: var(--color-text-soft);
+		font-size: 0.82rem;
+		font-weight: 600;
+		box-shadow:
+			inset 0 1px 0 rgba(255, 255, 255, 0.05),
+			0 12px 35px rgba(0, 0, 0, 0.14);
+		backdrop-filter: blur(16px);
+		transition:
+			border-color 180ms ease,
+			background-color 180ms ease,
+			transform 180ms ease;
+	}
+
+	.hero-badge:hover {
+		border-color: rgba(167, 139, 250, 0.4);
+		background: rgba(139, 92, 246, 0.13);
+		transform: translateY(-2px);
+	}
+
+	.badge-icon {
+		display: grid;
+		width: 1.65rem;
+		height: 1.65rem;
+		place-items: center;
+		border-radius: 50%;
+		background: rgba(139, 92, 246, 0.17);
+		color: var(--color-primary-light);
+	}
+
+	.badge-icon svg {
+		width: 1rem;
+		height: 1rem;
+	}
+
+	.badge-arrow {
+		width: 0.95rem;
+		height: 0.95rem;
+		margin-left: 0.15rem;
+		color: var(--color-primary-light);
+		transition: transform 180ms ease;
+	}
+
+	.hero-badge:hover .badge-arrow {
+		transform: translateX(3px);
+	}
+
+	h1 {
+		max-width: 720px;
+		margin-bottom: 1.6rem;
+		font-size: clamp(3.5rem, 6.5vw, 6.5rem);
+		font-weight: 800;
+		line-height: 0.98;
+		letter-spacing: -0.065em;
+		text-wrap: balance;
+	}
+
+	h1 span {
+		display: inline-block;
+		background: linear-gradient(
+			100deg,
+			#ffffff 0%,
+			#c4b5fd 30%,
+			#7dd3fc 68%,
+			#ffffff 100%
+		);
+		background-size: 180% auto;
+		color: transparent;
+		-webkit-background-clip: text;
+		background-clip: text;
+	}
+
+	.hero-description {
+		max-width: 590px;
+		margin-bottom: 2rem;
+		color: var(--color-text-soft);
+		font-size: clamp(1rem, 1.5vw, 1.15rem);
+		line-height: 1.8;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.85rem;
+		margin-bottom: 2.25rem;
+	}
+
+	.hero-primary-button,
+	.hero-secondary-button {
+		min-width: 9.7rem;
+	}
+
+	.hero-primary-button svg {
+		width: 1.05rem;
+		height: 1.05rem;
+		transition: transform 180ms ease;
+	}
+
+	.hero-primary-button:hover svg {
+		transform: translateX(3px);
+	}
+
+	.play-icon {
+		display: grid;
+		width: 1.6rem;
+		height: 1.6rem;
+		place-items: center;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.06);
+	}
+
+	.play-icon svg {
+		width: 0.85rem;
+		height: 0.85rem;
+	}
+
+	.hero-proof {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+	}
+
+	.avatar-group {
+		display: flex;
+		padding-left: 0.5rem;
+	}
+
+	.avatar-group span {
+		display: grid;
+		width: 2.15rem;
+		height: 2.15rem;
+		margin-left: -0.5rem;
+		place-items: center;
+		border: 2px solid var(--color-background);
+		border-radius: 50%;
+		background:
+			linear-gradient(145deg, rgba(139, 92, 246, 0.95), rgba(56, 189, 248, 0.8));
+		color: #ffffff;
+		font-size: 0.58rem;
+		font-weight: 800;
+	}
+
+	.avatar-group span:nth-child(2) {
+		background: linear-gradient(145deg, #fb7185, #f59e0b);
+	}
+
+	.avatar-group span:nth-child(3) {
+		background: linear-gradient(145deg, #22c55e, #14b8a6);
+	}
+
+	.avatar-group span:nth-child(4) {
+		background: linear-gradient(145deg, #38bdf8, #6366f1);
+	}
+
+	.proof-copy {
+		display: grid;
+		gap: 0.1rem;
+	}
+
+	.stars {
+		color: #fbbf24;
+		font-size: 0.72rem;
+		letter-spacing: 0.12em;
+	}
+
+	.proof-copy p {
+		margin: 0;
+		font-size: 0.75rem;
+	}
+
+	.hero-visual {
+		position: relative;
+		width: min(100%, 830px);
+		margin-inline: auto;
+		perspective: 1400px;
+	}
+
+	.hero-grid {
+		position: absolute;
+		z-index: -3;
+		inset: 0;
+		background-image:
+			linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+		background-size: 70px 70px;
+		mask-image: linear-gradient(to bottom, black, transparent 88%);
+	}
+
+	.hero-glow {
+		position: absolute;
+		z-index: -2;
+		border-radius: 50%;
+		filter: blur(20px);
+		pointer-events: none;
+	}
+
+	.hero-glow-left {
+		top: 5rem;
+		left: -18rem;
+		width: 40rem;
+		height: 40rem;
+		background: rgba(139, 92, 246, 0.13);
+	}
+
+	.hero-glow-right {
+		top: 5rem;
+		right: -15rem;
+		width: 42rem;
+		height: 42rem;
+		background: rgba(56, 189, 248, 0.1);
+	}
+
+	.hero-bottom-fade {
+		position: absolute;
+		z-index: -1;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		height: 12rem;
+		background: linear-gradient(to bottom, transparent, var(--color-background));
+		pointer-events: none;
+	}
+
+	@media (max-width: 1180px) {
+		.hero-container {
+			grid-template-columns: 1fr;
+			text-align: center;
+		}
+
+		.hero-content {
+			max-width: 800px;
+			margin-inline: auto;
+		}
+
+		.hero-description {
+			margin-inline: auto;
+		}
+
+		.hero-actions,
+	.hero-proof {
+			justify-content: center;
+		}
+
+		.hero-visual {
+			width: min(100%, 850px);
+		}
+	}
+
+	@media (max-width: 760px) {
+		.hero {
+			padding-top: 7.5rem;
+			padding-bottom: 5rem;
+		}
+
+		.hero-container {
+			gap: 3.5rem;
+		}
+
+		h1 {
+			font-size: clamp(3rem, 14vw, 4.7rem);
+		}
+	}
+
+	@media (max-width: 560px) {
+		.hero-badge {
+			font-size: 0.72rem;
+		}
+
+		.hero-actions {
+			display: grid;
+			grid-template-columns: 1fr;
+		}
+
+		.hero-actions .button {
+			width: 100%;
+		}
+
+		.hero-proof {
+			align-items: flex-start;
+			text-align: left;
+		}
+	}
+	/* ================================================================
+	   NexaFlow Pro — hero composition (huly-style volumetric beam)
+	   ================================================================ */
+	.hero {
+		--beam-x: 66%;
+		min-height: auto;
+		padding-top: clamp(8rem, 11vw, 10rem);
+		padding-bottom: clamp(5rem, 9vw, 8rem);
+	}
+
+	.hero-container {
+		grid-template-columns: 1fr;
+		gap: clamp(4rem, 7vw, 6.5rem);
+	}
+
+	.hero-content {
+		position: relative;
+		z-index: 2;
+		max-width: 680px;
+	}
+
+	.hero-content h1 {
+		max-width: 680px;
+		font-size: clamp(2.9rem, 5.2vw, 4.75rem);
+		font-weight: 700;
+		line-height: 1.02;
+		letter-spacing: -0.05em;
+	}
+
+	.hero-description {
+		max-width: 520px;
+		font-size: clamp(1rem, 1.3vw, 1.08rem);
+	}
+
+	.hero-glow-left,
+	.hero-glow-right {
+		opacity: 0.55;
+	}
+
+	.hero-stage {
+		position: relative;
+		width: 100%;
+		margin-inline: auto;
+	}
+
+	.hero-visual {
+		width: 100%;
+	}
+
+	/* ---------- Volumetric light beam ---------- */
+	.hero-beam {
+		position: absolute;
+		z-index: 0;
+		left: var(--beam-x);
+		bottom: calc(100% - 1px);
+		width: 0;
+		height: clamp(36rem, 64vw, 58rem);
+		pointer-events: none;
+	}
+
+	.hero-beam > span {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		transform: translateX(-50%);
+		border-radius: 50%;
+	}
+
+	/* big dim blue clouds either side of the beam */
+	.beam-nebula {
+		filter: blur(60px);
+		will-change: opacity;
+		animation: beam-breathe 10s ease-in-out infinite;
+	}
+
+	.beam-nebula-a {
+		bottom: 30%;
+		width: 34rem;
+		height: 26rem;
+		margin-left: 9rem;
+		background: radial-gradient(closest-side, rgba(59, 130, 246, 0.28), transparent);
+	}
+
+	.beam-nebula-b {
+		bottom: 12%;
+		width: 30rem;
+		height: 22rem;
+		margin-left: -11rem;
+		background: radial-gradient(closest-side, rgba(99, 102, 241, 0.26), transparent);
+		animation-delay: -5s;
+	}
+
+	/* the soft column of light around the core */
+	.beam-column {
+		width: 16rem;
+		height: 100%;
+		border-radius: 0;
+		background: radial-gradient(
+			ellipse 50% 100% at 50% 100%,
+			rgba(167, 139, 250, 0.5),
+			rgba(99, 102, 241, 0.2) 45%,
+			transparent 78%
+		);
+		filter: blur(14px);
+	}
+
+	/* stacked ellipses = the bell-shaped "fountain" where the beam hits the product */
+	.beam-bell {
+		mix-blend-mode: screen;
+	}
+
+	.beam-bell-wide {
+		bottom: -3rem;
+		width: 56rem;
+		height: 8rem;
+		background: radial-gradient(
+			closest-side,
+			rgba(255, 255, 255, 0.85),
+			rgba(196, 181, 253, 0.55) 25%,
+			rgba(99, 102, 241, 0.22) 55%,
+			transparent
+		);
+		filter: blur(10px);
+	}
+
+	.beam-bell-mid {
+		bottom: -2rem;
+		width: 22rem;
+		height: 22rem;
+		background: radial-gradient(
+			ellipse 50% 50% at 50% 70%,
+			rgba(255, 255, 255, 0.9),
+			rgba(196, 181, 253, 0.55) 22%,
+			rgba(129, 140, 248, 0.22) 50%,
+			transparent 72%
+		);
+		filter: blur(14px);
+	}
+
+	.beam-bell-tight {
+		bottom: -1rem;
+		width: 7rem;
+		height: 34rem;
+		background: radial-gradient(
+			ellipse 50% 50% at 50% 100%,
+			rgba(255, 255, 255, 0.95),
+			rgba(221, 214, 254, 0.6) 30%,
+			rgba(167, 139, 250, 0.2) 60%,
+			transparent 80%
+		);
+		filter: blur(8px);
+	}
+
+	.beam-core {
+		width: 3px;
+		height: 100%;
+		border-radius: 3px;
+		background: linear-gradient(
+			to top,
+			#ffffff 0%,
+			#ffffff 20%,
+			rgba(221, 214, 254, 0.85) 50%,
+			rgba(167, 139, 250, 0) 100%
+		);
+		box-shadow:
+			0 0 8px 1px rgba(255, 255, 255, 0.9),
+			0 0 30px 6px rgba(167, 139, 250, 0.6),
+			0 0 70px 16px rgba(99, 102, 241, 0.35);
+	}
+
+	/* bright rim on the product's top edge */
+	.hero-horizon {
+		position: absolute;
+		z-index: 3;
+		top: 0;
+		right: 1.5rem;
+		left: 1.5rem;
+		height: 1px;
+		background: linear-gradient(
+			90deg,
+			transparent,
+			rgba(167, 139, 250, 0.35) 25%,
+			#ffffff var(--beam-x),
+			rgba(125, 211, 252, 0.5) 90%,
+			transparent
+		);
+		box-shadow: 0 0 12px rgba(196, 181, 253, 0.6);
+		pointer-events: none;
+	}
+
+	/* light washing over the top of the product */
+	.hero-spill {
+		position: absolute;
+		z-index: 3;
+		top: -6rem;
+		left: var(--beam-x);
+		width: min(62rem, 120%);
+		height: 16rem;
+		border-radius: 50%;
+		background: radial-gradient(
+			closest-side,
+			rgba(255, 255, 255, 0.28),
+			rgba(167, 139, 250, 0.14) 40%,
+			transparent
+		);
+		mix-blend-mode: screen;
+		transform: translateX(-50%);
+		pointer-events: none;
+	}
+
+	@keyframes beam-breathe {
+		0%,
+		100% {
+			opacity: 0.75;
+		}
+		50% {
+			opacity: 1;
+		}
+	}
+
+	/* ---------- Optional Flow media background ---------- */
+	.hero-media {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		overflow: hidden;
+		-webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+		mask-image: linear-gradient(to bottom, #000 55%, transparent);
+	}
+
+	.hero-media video,
+	.hero-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: var(--beam-x) top;
+		opacity: 0.85;
+	}
+
+	.hero--has-media .hero-beam {
+		display: none;
+	}
+
+	@media (max-width: 1180px) {
+		.hero {
+			--beam-x: 50%;
+		}
+
+		.hero-content h1 {
+			margin-inline: auto;
+		}
+
+		.hero-beam {
+			height: 6rem;
+		}
+
+		.hero-container {
+			gap: clamp(4.5rem, 10vw, 6rem);
+		}
+
+
+		.beam-bell-tight {
+			height: 6rem;
+		}
+
+
+	}
+
+	@media (max-width: 760px) {
+		.hero-content h1 {
+			font-size: clamp(2.5rem, 10.5vw, 3.6rem);
+		}
+
+		.hero-beam {
+			height: 4.5rem;
+		}
+
+		.beam-bell-wide {
+			width: 26rem;
+			height: 5rem;
+		}
+
+		.beam-bell-mid {
+			width: 12rem;
+			height: 10rem;
+		}
+
+		.beam-bell-tight {
+			height: 5rem;
+		}
+
+		.beam-nebula {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.beam-nebula {
+			animation: none;
+		}
+	}
+
+	/* ================================================================
+	   Power-up pillar animation
+	   ================================================================ */
+
+	/* spiralling strands: two stripe layers sliding in opposite directions
+	   inside a cylinder-shaped mask read as light spinning around the beam */
+	.beam-swirl {
+		width: 6.5rem;
+		height: 88%;
+		overflow: hidden;
+		border-radius: 0 !important;
+		mix-blend-mode: screen;
+		-webkit-mask-image:
+			radial-gradient(ellipse 50% 100% at 50% 50%, #000 30%, transparent 100%),
+			linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.7) 35%, transparent 92%);
+		-webkit-mask-composite: source-in;
+		mask-image:
+			radial-gradient(ellipse 50% 100% at 50% 50%, #000 30%, transparent 100%),
+			linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.7) 35%, transparent 92%);
+		mask-composite: intersect;
+	}
+
+	.strand {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		will-change: transform;
+	}
+
+	.strand-front {
+		background: repeating-linear-gradient(
+			120deg,
+			transparent 0 46px,
+			rgba(221, 214, 254, 0.35) 49px,
+			rgba(255, 255, 255, 0.75) 50.5px,
+			rgba(221, 214, 254, 0.3) 52px,
+			transparent 55px 56px
+		);
+		left: 0;
+		width: calc(100% + 64.66px);
+		animation: strand-spin 3.6s linear infinite;
+	}
+
+	.strand-back {
+		background: repeating-linear-gradient(
+			60deg,
+			transparent 0 64px,
+			rgba(129, 140, 248, 0.4) 68px,
+			rgba(196, 181, 253, 0.45) 70px,
+			transparent 74px 78px
+		);
+		left: -90.07px;
+		width: calc(100% + 90.07px);
+		opacity: 0.7;
+		animation: strand-spin-back 5.8s linear infinite;
+	}
+
+	/* one horizontal period of each stripe pattern = 56px / sin(120deg) and 78px / sin(60deg) */
+	@keyframes strand-spin {
+		to {
+			transform: translateX(-64.66px);
+		}
+	}
+
+	@keyframes strand-spin-back {
+		to {
+			transform: translateX(90.07px);
+		}
+	}
+
+	.beam-core {
+		animation: core-pulse 2.8s ease-in-out infinite;
+	}
+
+	@keyframes core-pulse {
+		0%,
+		100% {
+			transform: translateX(-50%) scaleX(1);
+			opacity: 0.9;
+		}
+		50% {
+			transform: translateX(-50%) scaleX(1.6);
+			opacity: 1;
+		}
+	}
+
+	.beam-bell-tight {
+		animation: bell-flicker 3.4s ease-in-out infinite;
+	}
+
+	@keyframes bell-flicker {
+		0%,
+		100% {
+			opacity: 0.85;
+		}
+		40% {
+			opacity: 1;
+		}
+		55% {
+			opacity: 0.7;
+		}
+	}
+
+	/* spinning ring of light where the pillar touches the product.
+	   A circle squashed into an ellipse; the inner layer rotates on the GPU,
+	and a dim base ring underneath keeps it from ever disappearing. */
+	.hero-beam > .beam-ring {
+		bottom: -11.8rem;
+		width: 26rem;
+		height: 26rem;
+		transform: translateX(-50%) scaleY(0.16) !important;
+	}
+
+	.beam-ring > b {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		-webkit-mask: radial-gradient(closest-side, transparent 88%, #000 91%, #000 96%, transparent 99%);
+		mask: radial-gradient(closest-side, transparent 88%, #000 91%, #000 96%, transparent 99%);
+	}
+
+	.ring-base {
+		background: rgba(196, 181, 253, 0.35);
+	}
+
+	.ring-spin {
+		background: conic-gradient(
+			from 0deg,
+			transparent 0deg,
+			rgba(255, 255, 255, 0.95) 40deg,
+			rgba(196, 181, 253, 0.75) 85deg,
+			transparent 140deg,
+			transparent 190deg,
+			rgba(56, 189, 248, 0.8) 250deg,
+			rgba(255, 255, 255, 0.7) 285deg,
+			transparent 330deg
+		);
+		will-change: transform;
+		animation: ring-spin 6s linear infinite;
+	}
+
+	@keyframes ring-spin {
+		to {
+			transform: rotate(1turn);
+		}
+	}
+
+	/* aura rings climbing the pillar like a power-up */
+	.beam-wave {
+		bottom: -1.4rem;
+		width: 13rem;
+		height: 2.8rem;
+		border: 1.5px solid rgba(221, 214, 254, 0.85);
+		box-shadow:
+			0 0 16px rgba(167, 139, 250, 0.65),
+			inset 0 0 12px rgba(167, 139, 250, 0.45);
+		opacity: 0;
+		will-change: transform, opacity;
+		animation: wave-rise 3.9s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+	}
+
+	.wave-2 {
+		animation-delay: -1.3s;
+	}
+
+	.wave-3 {
+		animation-delay: -2.6s;
+	}
+
+	@keyframes wave-rise {
+		0% {
+			opacity: 0;
+			transform: translate(-50%, 0) scale(0.3);
+		}
+		12% {
+			opacity: 0.95;
+		}
+		100% {
+			opacity: 0;
+			transform: translate(-50%, -16rem) scale(1.15, 0.9);
+		}
+	}
+
+	/* sparks rising up the pillar */
+	.beam-sparks {
+		width: 0;
+		height: 100%;
+		border-radius: 0 !important;
+		transform: none !important;
+	}
+
+	.beam-sparks i {
+		position: absolute;
+		bottom: 0;
+		left: var(--x);
+		width: var(--s);
+		height: var(--s);
+		border-radius: 50%;
+		background: #ffffff;
+		box-shadow:
+			0 0 6px 2px rgba(196, 181, 253, 0.9),
+			0 0 14px 4px rgba(99, 102, 241, 0.45);
+		opacity: 0;
+		animation: spark-rise var(--d) linear infinite;
+		animation-delay: var(--delay);
+	}
+
+	@keyframes spark-rise {
+		0% {
+			opacity: 0;
+			transform: translate(0, 0) scale(1);
+		}
+		10% {
+			opacity: 1;
+		}
+		70% {
+			opacity: 0.8;
+		}
+		100% {
+			opacity: 0;
+			transform: translate(var(--dx), -30rem) scale(0.4);
+		}
+	}
+
+	@media (max-width: 1180px) {
+		.beam-swirl,
+	.beam-sparks {
+			display: none;
+		}
+
+		.hero-beam > .beam-ring {
+			width: 14rem;
+			height: 14rem;
+			bottom: -6.6rem;
+		}
+
+		.beam-wave {
+			width: 8rem;
+			height: 1.8rem;
+		}
+
+		@keyframes wave-rise {
+			0% {
+				opacity: 0;
+				transform: translate(-50%, 0) scale(0.3);
+			}
+			15% {
+				opacity: 0.9;
+			}
+			100% {
+				opacity: 0;
+				transform: translate(-50%, -4.5rem) scale(1.1, 0.9);
+			}
+		}
+
+		.beam-bell-wide {
+			width: 30rem;
+			height: 5rem;
+		}
+
+		.beam-bell-mid {
+			width: 13rem;
+			height: 9rem;
+		}
+
+		.beam-nebula {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.strand,
+	.beam-core,
+	.beam-bell-tight,
+	.ring-spin,
+	.beam-wave,
+	.beam-sparks i {
+			animation: none;
+		}
+
+		.beam-wave,
+	.beam-sparks {
+			display: none;
+		}
+	}
+</style>

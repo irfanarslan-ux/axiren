@@ -1,0 +1,533 @@
+---
+// Light band with dark cards (huly "MetaBrain" style). Each card = one AI capability.
+---
+
+<section class="chapter bento" id="ai" aria-labelledby="ai-title">
+	<div class="container">
+		<header class="chapter-heading is-center" data-reveal>
+			<span class="section-eyebrow">Nexa AI</span>
+			<h2 id="ai-title">A second brain for your whole team.</h2>
+			<p>
+				Nexa AI reads your projects, docs and conversations, then summarizes, drafts and plans, so
+				nobody starts from a blank page.
+			</p>
+		</header>
+
+		<div class="bento-grid" data-spotlight-group>
+			<!-- 1. Summaries -->
+			<article class="cell cell-summary theme-dark" data-spotlight data-reveal>
+				<h3><strong>Summarize anything.</strong> Long threads become three clear lines.</h3>
+				<div class="mini summary-mini" aria-hidden="true">
+					<span class="chip">TL;DR</span>
+					<span class="line w90"></span>
+					<span class="line w70"></span>
+					<span class="line w80 accent"></span>
+				</div>
+			</article>
+
+			<!-- 2. Drafts -->
+			<article class="cell cell-draft theme-dark" data-spotlight data-reveal data-reveal-delay="1">
+				<h3><strong>Draft in seconds.</strong> Briefs, updates and replies in your tone.</h3>
+				<div class="mini draft-mini" aria-hidden="true">
+					<span class="draft-title">Launch brief</span>
+					<span class="draft-text">Goal: ship onboarding v2 by Friday with zero<span class="caret"></span></span>
+				</div>
+			</article>
+
+			<!-- 3. Date dial -->
+			<article class="cell cell-dial theme-dark" data-spotlight data-reveal data-reveal-delay="2">
+				<div class="dial" aria-hidden="true">
+					<strong>08</strong>
+					<span>March</span>
+				</div>
+				<span class="dial-plus" aria-hidden="true">+</span>
+				<h3 class="visually-hidden">Nexa AI schedules deadlines for you</h3>
+			</article>
+
+			<!-- 4. Ask -->
+			<article class="cell cell-ask theme-dark" data-spotlight data-reveal data-reveal-delay="3">
+				<h3><strong>Ask your workspace.</strong> Get answers with sources.</h3>
+				<div class="mini ask-mini" aria-hidden="true">
+					<span class="bubble me">What's blocking the launch?</span>
+					<span class="bubble ai">2 tasks: API docs and QA sign-off. Both owned by Jordan.</span>
+				</div>
+			</article>
+
+			<!-- 5. Notes -->
+			<article class="cell cell-notes theme-dark" data-spotlight data-reveal data-reveal-delay="1">
+				<h3><strong>Take meeting notes.</strong> Decisions and owners, captured live.</h3>
+				<div class="wave" aria-hidden="true">
+					{Array.from({ length: 28 }, (_, i) => <i style={`--h:${22 + ((i * 37) % 78)}%;--d:${-i * 90}ms`} />)}
+				</div>
+			</article>
+
+			<!-- 6. Real-time -->
+			<article class="cell cell-sync theme-dark" data-spotlight data-reveal data-reveal-delay="2">
+				<h3><strong>Sync in real time.</strong> Everyone sees the same plan, instantly.</h3>
+				<div class="orbit" aria-hidden="true">
+					<span class="orbit-core">✦</span>
+					<span class="orbit-ring"></span>
+					<span class="peer p1">AN</span>
+					<span class="peer p2">JL</span>
+					<span class="peer p3">SR</span>
+					<span class="peer p4">MC</span>
+				</div>
+			</article>
+
+			<!-- 7. Plans -->
+			<article class="cell cell-plan theme-dark" data-spotlight data-reveal data-reveal-delay="3">
+				<h3><strong>Plan projects.</strong> A full plan from one sentence.</h3>
+				<ul class="mini plan-mini" aria-hidden="true">
+					<li class="done">Research competitors</li>
+					<li class="done">Write launch copy</li>
+					<li>Design landing page</li>
+				</ul>
+			</article>
+		</div>
+	</div>
+</section>
+
+<style>
+	.chapter {
+		position: relative;
+		padding-block: var(--section-spacing);
+	}
+
+	.bento {
+		padding-top: 0;
+	}
+
+	.bento-grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		grid-auto-rows: minmax(13rem, auto);
+		gap: 0.9rem;
+	}
+
+	.cell {
+		position: relative;
+		display: flex;
+		overflow: hidden;
+		flex-direction: column;
+		padding: 1.25rem;
+		border: 1px solid rgba(255, 255, 255, 0.08);
+		border-radius: 1.4rem;
+		background:
+			radial-gradient(ellipse 80% 60% at 30% 0%, rgba(99, 102, 241, 0.18), transparent 70%),
+			linear-gradient(180deg, #0f1526, #0a0f1c);
+		box-shadow:
+			0 1px 1px rgba(255, 255, 255, 0.06) inset,
+			0 24px 50px rgba(15, 23, 42, 0.18);
+	}
+
+	.cell h3 {
+		position: relative;
+		z-index: 1;
+		max-width: 22rem;
+		margin: 0 0 1rem;
+		color: var(--color-text-muted);
+		font-family: var(--font-body);
+		font-size: 0.88rem;
+		font-weight: 500;
+		line-height: 1.5;
+		letter-spacing: 0;
+	}
+
+	.cell h3 strong {
+		color: var(--color-text);
+		font-weight: 600;
+	}
+
+	.mini {
+		margin-top: auto;
+	}
+
+	/* layout */
+	.cell-summary {
+		grid-column: span 4;
+	}
+
+	.cell-draft {
+		grid-column: span 3;
+	}
+
+	.cell-dial {
+		grid-column: span 2;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+		aspect-ratio: 1;
+		padding: 0;
+		align-self: center;
+	}
+
+	.cell-ask {
+		grid-column: span 3;
+	}
+
+	.cell-notes {
+		grid-column: span 3;
+	}
+
+	.cell-sync {
+		grid-column: span 6;
+	}
+
+	.cell-plan {
+		grid-column: span 3;
+	}
+
+	/* summary */
+	.summary-mini {
+		display: grid;
+		gap: 0.5rem;
+		padding: 0.9rem;
+		border: 1px solid var(--color-border);
+		border-radius: 0.9rem;
+		background: rgba(255, 255, 255, 0.03);
+	}
+
+	.chip {
+		justify-self: start;
+		padding: 0.15rem 0.5rem;
+		border-radius: var(--radius-pill);
+		background: rgba(139, 92, 246, 0.2);
+		color: #c4b5fd;
+		font-size: 0.62rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+	}
+
+	.line {
+		height: 0.45rem;
+		border-radius: var(--radius-pill);
+		background: rgba(255, 255, 255, 0.12);
+	}
+
+	.line.accent {
+		background: linear-gradient(90deg, rgba(167, 139, 250, 0.7), rgba(56, 189, 248, 0.6));
+	}
+
+	.w90 {
+		width: 90%;
+	}
+
+	.w80 {
+		width: 80%;
+	}
+
+	.w70 {
+		width: 70%;
+	}
+
+	/* draft */
+	.draft-mini {
+		display: grid;
+		gap: 0.4rem;
+		padding: 0.9rem;
+		border: 1px solid var(--color-border);
+		border-radius: 0.9rem;
+		background: rgba(255, 255, 255, 0.03);
+	}
+
+	.draft-title {
+		color: var(--color-text);
+		font-size: 0.8rem;
+		font-weight: 700;
+	}
+
+	.draft-text {
+		color: var(--color-text-soft);
+		font-size: 0.75rem;
+		line-height: 1.5;
+	}
+
+	.caret {
+		display: inline-block;
+		width: 2px;
+		height: 0.9em;
+		margin-left: 2px;
+		background: #a78bfa;
+		vertical-align: -0.1em;
+		animation: caret 1s steps(1) infinite;
+	}
+
+	/* dial */
+	.dial {
+		display: grid;
+		place-items: center;
+		line-height: 1;
+	}
+
+	.dial strong {
+		background: linear-gradient(180deg, #ffffff, #94a3b8);
+		color: transparent;
+		-webkit-background-clip: text;
+		background-clip: text;
+		font-family: var(--font-heading);
+		font-size: clamp(2.8rem, 5vw, 4.2rem);
+		font-weight: 800;
+		letter-spacing: -0.06em;
+	}
+
+	.dial span {
+		margin-top: 0.3rem;
+		color: var(--color-text-muted);
+		font-size: 0.8rem;
+	}
+
+	.dial-plus {
+		position: absolute;
+		right: 14%;
+		bottom: 14%;
+		display: grid;
+		width: 2rem;
+		height: 2rem;
+		place-items: center;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		border-radius: 50%;
+		background: #1e293b;
+		color: #ffffff;
+		font-size: 1.1rem;
+	}
+
+	/* ask */
+	.ask-mini {
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	.bubble {
+		max-width: 92%;
+		padding: 0.55rem 0.75rem;
+		border-radius: 0.9rem;
+		font-size: 0.75rem;
+		line-height: 1.45;
+	}
+
+	.bubble.me {
+		justify-self: end;
+		border-bottom-right-radius: 0.25rem;
+		background: #ffffff;
+		color: #0b1020;
+	}
+
+	.bubble.ai {
+		border: 1px solid rgba(167, 139, 250, 0.25);
+		border-bottom-left-radius: 0.25rem;
+		background: rgba(139, 92, 246, 0.14);
+		color: var(--color-text-soft);
+	}
+
+	/* notes waveform */
+	.wave {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 4rem;
+		margin-top: auto;
+	}
+
+	.wave i {
+		width: 3px;
+		height: var(--h);
+		border-radius: 2px;
+		background: linear-gradient(180deg, #a78bfa, #38bdf8);
+		animation: wave 1.6s ease-in-out infinite;
+		animation-delay: var(--d);
+	}
+
+	/* real-time orbit */
+	.cell-sync {
+		background:
+			radial-gradient(ellipse 50% 70% at 50% 100%, rgba(99, 102, 241, 0.35), transparent 70%),
+			linear-gradient(180deg, #0f1526, #0a0f1c);
+	}
+
+	.orbit {
+		position: relative;
+		width: 100%;
+		height: 9rem;
+		margin-top: auto;
+	}
+
+	.orbit-core {
+		position: absolute;
+		left: 50%;
+		bottom: 1.2rem;
+		display: grid;
+		width: 3.4rem;
+		height: 3.4rem;
+		place-items: center;
+		border: 1px solid rgba(255, 255, 255, 0.3);
+		border-radius: 50%;
+		background: radial-gradient(circle at 50% 30%, #6366f1, #1e1b4b);
+		color: #ffffff;
+		box-shadow:
+			0 0 0 8px rgba(99, 102, 241, 0.12),
+			0 0 50px rgba(99, 102, 241, 0.7);
+		transform: translateX(-50%);
+	}
+
+	.orbit-ring {
+		position: absolute;
+		left: 50%;
+		bottom: -6rem;
+		width: 22rem;
+		height: 14rem;
+		border: 1px solid rgba(167, 139, 250, 0.22);
+		border-radius: 50%;
+		transform: translateX(-50%);
+	}
+
+	.peer {
+		position: absolute;
+		display: grid;
+		width: 2.3rem;
+		height: 2.3rem;
+		place-items: center;
+		border: 2px solid #0f1526;
+		border-radius: 50%;
+		color: #ffffff;
+		font-size: 0.65rem;
+		font-weight: 800;
+		animation: float 6s ease-in-out infinite;
+	}
+
+	.p1 {
+		left: 18%;
+		bottom: 2rem;
+		background: linear-gradient(145deg, #8b5cf6, #6366f1);
+	}
+
+	.p2 {
+		left: 32%;
+		bottom: 5.5rem;
+		background: linear-gradient(145deg, #0ea5e9, #22d3ee);
+		animation-delay: -1.5s;
+	}
+
+	.p3 {
+		right: 32%;
+		bottom: 5.8rem;
+		background: linear-gradient(145deg, #f97316, #fb7185);
+		animation-delay: -3s;
+	}
+
+	.p4 {
+		right: 18%;
+		bottom: 2.2rem;
+		background: linear-gradient(145deg, #16a34a, #14b8a6);
+		animation-delay: -4.5s;
+	}
+
+	/* plan */
+	.plan-mini {
+		display: grid;
+		gap: 0.4rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.plan-mini li {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		padding: 0.5rem 0.6rem;
+		border: 1px solid var(--color-border);
+		border-radius: 0.65rem;
+		background: rgba(255, 255, 255, 0.03);
+		color: var(--color-text-soft);
+		font-size: 0.75rem;
+	}
+
+	.plan-mini li::before {
+		display: grid;
+		width: 1rem;
+		height: 1rem;
+		flex-shrink: 0;
+		place-items: center;
+		border: 1.5px solid rgba(148, 163, 184, 0.5);
+		border-radius: 50%;
+		content: "";
+		font-size: 0.55rem;
+	}
+
+	.plan-mini li.done::before {
+		border-color: #4ade80;
+		background: rgba(74, 222, 128, 0.15);
+		color: #4ade80;
+		content: "✓";
+	}
+
+	@keyframes caret {
+		50% {
+			opacity: 0;
+		}
+	}
+
+	@keyframes wave {
+		50% {
+			transform: scaleY(0.35);
+		}
+	}
+
+	@keyframes float {
+		50% {
+			transform: translateY(-6px);
+		}
+	}
+
+	/* responsive */
+	@media (max-width: 1050px) {
+		.bento-grid {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+
+		.cell-summary,
+		.cell-sync {
+			grid-column: span 6;
+		}
+
+		.cell-draft,
+		.cell-ask,
+		.cell-notes,
+		.cell-plan {
+			grid-column: span 3;
+		}
+
+		.cell-dial {
+			grid-column: 1 / -1;
+			justify-self: center;
+			width: 12rem;
+		}
+	}
+
+	@media (max-width: 620px) {
+		.bento-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.cell,
+		.cell-summary,
+		.cell-sync,
+		.cell-draft,
+		.cell-ask,
+		.cell-notes,
+		.cell-plan {
+			grid-column: auto;
+		}
+
+		.cell-dial {
+			grid-column: auto;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.caret,
+		.wave i,
+		.peer {
+			animation: none;
+		}
+	}
+</style>

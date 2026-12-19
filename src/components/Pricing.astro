@@ -1,0 +1,377 @@
+---
+const plans = [
+	{
+		name: "Starter",
+		tagline: "For small teams getting organized.",
+		monthly: 0,
+		yearly: 0,
+		unit: "free forever",
+		cta: "Start for free",
+		featured: false,
+		includesLabel: "Includes",
+		features: [
+			"Up to 5 people",
+			"3 active projects",
+			"Boards, lists and timelines",
+			"Comments and file sharing",
+		],
+	},
+	{
+		name: "Pro",
+		tagline: "For teams ready to automate the busywork.",
+		monthly: 18,
+		yearly: 14,
+		unit: "per person / month",
+		cta: "Start 14-day trial",
+		featured: true,
+		includesLabel: "Everything in Starter, plus",
+		features: [
+			"Unlimited people and projects",
+			"Automations and recipes",
+			"Nexa AI notes, drafts and plans",
+			"Quarterly roadmaps",
+			"Priority support",
+		],
+	},
+	{
+		name: "Business",
+		tagline: "For organizations that need control.",
+		monthly: 36,
+		yearly: 28,
+		unit: "per person / month",
+		cta: "Talk to sales",
+		featured: false,
+		includesLabel: "Everything in Pro, plus",
+		features: [
+			"Multiple workspaces",
+			"SSO and advanced permissions",
+			"Audit log and data residency",
+			"Dedicated success manager",
+		],
+	},
+];
+---
+
+<section class="pricing chapter" id="pricing" aria-labelledby="pricing-title">
+	<div class="container">
+		<header class="chapter-heading is-center" data-reveal>
+			<span class="section-eyebrow">Pricing</span>
+			<h2 id="pricing-title">Simple plans. Start free.</h2>
+			<p>Upgrade when the team grows. Switch or cancel any time — no contracts, no surprises.</p>
+		</header>
+
+		<div class="billing" role="group" aria-label="Billing period" data-reveal data-reveal-delay="1">
+			<button type="button" class="is-active" aria-pressed="true" data-billing="monthly">Monthly</button>
+			<button type="button" aria-pressed="false" data-billing="yearly">
+				Yearly <span class="save">−22%</span>
+			</button>
+		</div>
+
+		<div class="plans" data-spotlight-group>
+			{
+				plans.map((plan, index) => {
+					const card = (
+						<article
+							class:list={["plan", { "is-featured": plan.featured }]}
+							data-spotlight
+							aria-labelledby={`plan-${plan.name}`}
+						>
+							<div class="plan-head">
+								<h3 id={`plan-${plan.name}`}>{plan.name}</h3>
+								{plan.featured && <span class="badge">Most popular</span>}
+							</div>
+							<p class="tagline">{plan.tagline}</p>
+
+							<p class="price">
+								<span class="currency">$</span>
+								<span class="amount" data-monthly={plan.monthly} data-yearly={plan.yearly}>
+									{plan.monthly}
+								</span>
+								<span class="unit">
+									{plan.unit}
+									{plan.monthly > 0 && (
+										<small data-billing-note>billed monthly</small>
+									)}
+								</span>
+							</p>
+
+							<a
+								class:list={["button", plan.featured ? "button-primary" : "button-secondary", "plan-cta"]}
+								href="#contact"
+								data-contact={plan.name === "Business" ? "sales" : "start"}
+							>
+								{plan.cta}
+							</a>
+
+							<p class="includes">{plan.includesLabel}</p>
+							<ul>
+								{plan.features.map((feature) => (
+									<li>
+										<svg viewBox="0 0 16 16" aria-hidden="true">
+											<path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+										</svg>
+										{feature}
+									</li>
+								))}
+							</ul>
+						</article>
+					);
+
+					return plan.featured ? (
+						<div class="glow-frame featured-frame" data-reveal data-reveal-delay={String(index + 1)}>
+							{card}
+						</div>
+					) : (
+						<div class="plan-wrap" data-reveal data-reveal-delay={String(index + 1)}>
+							{card}
+						</div>
+					);
+				})
+			}
+		</div>
+
+		<p class="pricing-note" data-reveal>
+			Every plan includes unlimited guests, 99.9% uptime and encrypted backups.
+			<a href="#faq">Questions about pricing?</a>
+		</p>
+	</div>
+</section>
+
+<script>
+	const buttons = document.querySelectorAll<HTMLButtonElement>("[data-billing]");
+	const amounts = document.querySelectorAll<HTMLElement>(".plans .amount");
+	const notes = document.querySelectorAll<HTMLElement>("[data-billing-note]");
+
+	buttons.forEach((button) => {
+		button.addEventListener("click", () => {
+			const yearly = button.dataset.billing === "yearly";
+			buttons.forEach((b) => {
+				const active = b === button;
+				b.classList.toggle("is-active", active);
+				b.setAttribute("aria-pressed", String(active));
+			});
+			amounts.forEach((el) => {
+				el.textContent = (yearly ? el.dataset.yearly : el.dataset.monthly) ?? "0";
+			});
+			notes.forEach((el) => {
+				el.textContent = yearly ? "billed yearly" : "billed monthly";
+			});
+		});
+	});
+</script>
+
+<style>
+	.chapter {
+		position: relative;
+		padding-block: var(--section-spacing);
+	}
+
+	/* ---------- billing toggle ---------- */
+	.billing {
+		display: flex;
+		width: max-content;
+		margin: -1rem auto 2.5rem;
+		padding: 0.25rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-pill);
+		background: rgba(255, 255, 255, 0.03);
+	}
+
+	.billing button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.55rem 1.1rem;
+		border-radius: var(--radius-pill);
+		background: transparent;
+		color: var(--color-text-muted);
+		font-size: 0.85rem;
+		font-weight: 600;
+		transition:
+			background-color 180ms ease,
+			color 180ms ease;
+	}
+
+	.billing button.is-active {
+		background: rgba(255, 255, 255, 0.09);
+		color: var(--color-text);
+	}
+
+	.save {
+		padding: 0.1rem 0.4rem;
+		border-radius: var(--radius-pill);
+		background: rgba(74, 222, 128, 0.14);
+		color: #86efac;
+		font-size: 0.7rem;
+		font-weight: 700;
+	}
+
+	/* ---------- plans ---------- */
+	.plans {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		align-items: stretch;
+		gap: 1rem;
+		max-width: 66rem;
+		margin-inline: auto;
+	}
+
+	.plan-wrap,
+	.featured-frame {
+		display: flex;
+	}
+
+	.featured-frame {
+		--glow-a: #8b5cf6;
+		--glow-b: #38bdf8;
+	}
+
+	.plan {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		padding: 1.75rem;
+		border: 1px solid var(--color-border);
+		border-radius: 1.25rem;
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+	}
+
+	.plan.is-featured {
+		border: 0;
+		border-radius: calc(1.25rem - 1px);
+		background:
+			radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 92, 246, 0.16), transparent 70%),
+			#0a0f1c;
+	}
+
+	.plan-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.plan h3 {
+		margin: 0;
+		font-size: 1.15rem;
+		letter-spacing: -0.02em;
+	}
+
+	.badge {
+		padding: 0.25rem 0.6rem;
+		border: 1px solid rgba(167, 139, 250, 0.35);
+		border-radius: var(--radius-pill);
+		background: rgba(139, 92, 246, 0.12);
+		color: #c4b5fd;
+		font-size: 0.7rem;
+		font-weight: 700;
+	}
+
+	.tagline {
+		margin: 0.4rem 0 1.5rem;
+		font-size: 0.9rem;
+	}
+
+	.price {
+		display: flex;
+		align-items: flex-end;
+		gap: 0.3rem;
+		margin: 0 0 1.5rem;
+		color: var(--color-text);
+	}
+
+	.currency {
+		align-self: flex-start;
+		margin-top: 0.4rem;
+		font-size: 1.1rem;
+		font-weight: 600;
+	}
+
+	.amount {
+		font-family: var(--font-heading);
+		font-size: 3.2rem;
+		font-weight: 700;
+		line-height: 0.9;
+		letter-spacing: -0.05em;
+	}
+
+	.unit {
+		display: flex;
+		flex-direction: column;
+		margin-left: 0.35rem;
+		color: var(--color-text-muted);
+		font-size: 0.8rem;
+		line-height: 1.3;
+	}
+
+	.unit small {
+		font-size: 0.72rem;
+		opacity: 0.8;
+	}
+
+	.plan-cta {
+		width: 100%;
+		min-height: 2.9rem;
+	}
+
+	.includes {
+		margin: 1.6rem 0 0.8rem;
+		padding-top: 1.4rem;
+		border-top: 1px solid var(--color-border);
+		color: var(--color-text);
+		font-size: 0.8rem;
+		font-weight: 600;
+	}
+
+	.plan ul {
+		display: grid;
+		gap: 0.65rem;
+		padding: 0;
+		margin: 0;
+		list-style: none;
+	}
+
+	.plan li {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.6rem;
+		color: var(--color-text-soft);
+		font-size: 0.88rem;
+		line-height: 1.45;
+	}
+
+	.plan li svg {
+		width: 1rem;
+		height: 1rem;
+		flex-shrink: 0;
+		margin-top: 0.15rem;
+		color: #a78bfa;
+	}
+
+	.pricing-note {
+		margin: 2rem 0 0;
+		color: var(--color-text-muted);
+		font-size: 0.85rem;
+		text-align: center;
+	}
+
+	.pricing-note a {
+		margin-left: 0.35rem;
+		color: var(--color-text-soft);
+		text-decoration: underline;
+		text-decoration-color: rgba(167, 139, 250, 0.5);
+		text-underline-offset: 3px;
+	}
+
+	@media (max-width: 900px) {
+		.plans {
+			grid-template-columns: 1fr;
+			max-width: 28rem;
+		}
+
+		/* featured plan first on phones */
+		.featured-frame {
+			order: -1;
+		}
+	}
+</style>

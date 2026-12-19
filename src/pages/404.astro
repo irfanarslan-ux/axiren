@@ -1,0 +1,145 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const links = [
+	{ label: "Automation", href: "/#automation" },
+	{ label: "Nexa AI", href: "/#ai" },
+	{ label: "Pricing", href: "/#pricing" },
+	{ label: "Case study", href: "/case-study" },
+];
+---
+
+<Layout title="Page not found — NexaFlow" description="This page doesn't exist." noindex>
+	<main id="main-content" class="nf404">
+		<div class="beam" aria-hidden="true">
+			<span class="core"></span>
+			<span class="flare"></span>
+		</div>
+
+		<p class="code" aria-hidden="true">404</p>
+		<h1>This page drifted out of focus.</h1>
+		<p class="lead">The link may be old, or the page may have moved. Let’s get you back to something useful.</p>
+
+		<div class="actions">
+			<a class="button button-primary" href="/">Back to the homepage <span aria-hidden="true">→</span></a>
+			<a class="button button-secondary" href="/case-study">See the case study</a>
+		</div>
+
+		<nav class="quick" aria-label="Popular pages">
+			{links.map((link) => <a href={link.href}>{link.label}</a>)}
+		</nav>
+	</main>
+</Layout>
+
+<style>
+	.nf404 {
+		position: relative;
+		display: grid;
+		min-height: 100dvh;
+		place-items: center;
+		align-content: center;
+		padding: 3rem 1.25rem 4rem;
+		overflow: hidden;
+		text-align: center;
+	}
+
+	/* the beam drops in from above and stops just before the digits */
+	.beam {
+		position: relative;
+		width: 0;
+		height: clamp(3.5rem, 14vh, 8rem);
+		margin: 0 auto -0.5rem;
+		pointer-events: none;
+	}
+
+	.core {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: 2px;
+		height: 100%;
+		background: linear-gradient(to top, #fff, rgba(167, 139, 250, 0));
+		box-shadow:
+			0 0 12px 2px rgba(196, 181, 253, 0.8),
+			0 0 50px 10px rgba(99, 102, 241, 0.35);
+		background: linear-gradient(to top, #fff, rgba(167, 139, 250, 0) 100%);
+		transform: translateX(-50%);
+		animation: flicker 3.5s ease-in-out infinite;
+	}
+
+	.flare {
+		position: absolute;
+		bottom: -4rem;
+		left: 0;
+		width: min(34rem, 90vw);
+		height: 8rem;
+		border-radius: 50%;
+		background: radial-gradient(closest-side, rgba(196, 181, 253, 0.35), rgba(99, 102, 241, 0.12) 50%, transparent);
+		transform: translateX(-50%);
+	}
+
+	.code {
+		position: relative;
+		margin: 0;
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.05));
+		color: transparent;
+		-webkit-background-clip: text;
+		background-clip: text;
+		font-family: var(--font-heading);
+		font-size: clamp(7rem, 26vw, 15rem);
+		font-weight: 800;
+		line-height: 0.9;
+		letter-spacing: -0.07em;
+	}
+
+	h1 {
+		position: relative;
+		max-width: 36rem;
+		margin: 1rem auto 1rem;
+		font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+		letter-spacing: -0.045em;
+		text-wrap: balance;
+	}
+
+	.lead {
+		max-width: 32rem;
+		margin: 0 auto 2rem;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.8rem;
+	}
+
+	.quick {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.4rem 1.5rem;
+		margin-top: 2.5rem;
+	}
+
+	.quick a {
+		color: var(--color-text-muted);
+		font-size: 0.9rem;
+		font-weight: 500;
+	}
+
+	.quick a:hover {
+		color: var(--color-text);
+	}
+
+	@keyframes flicker {
+		50% {
+			opacity: 0.7;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.core {
+			animation: none;
+		}
+	}
+</style>

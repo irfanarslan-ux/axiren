@@ -1,0 +1,82 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import TrustedBy from "../components/TrustedBy.astro";
+import ChapterAutomation from "../components/ChapterAutomation.astro";
+import ChapterCollab from "../components/ChapterCollab.astro";
+import BentoAI from "../components/BentoAI.astro";
+import ChapterPlanning from "../components/ChapterPlanning.astro";
+import Quote from "../components/Quote.astro";
+import Reviews from "../components/Reviews.astro";
+import Pricing from "../components/Pricing.astro";
+import FAQ from "../components/FAQ.astro";
+import CTAOrb from "../components/CTAOrb.astro";
+import Footer from "../components/Footer.astro";
+import ContactDialog from "../components/ContactDialog.astro";
+import { site } from "../data/site";
+
+// Structured data so search engines understand the page as a software product.
+// No ratings or reviews here on purpose: they'd be fictional.
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "SoftwareApplication",
+	name: "NexaFlow",
+	applicationCategory: "BusinessApplication",
+	operatingSystem: "Web",
+	url: Astro.site?.href ?? site.afterUrl,
+	description:
+		"Projects, automations and AI meeting notes in one calm workspace, so teams spend their time on the work, not on chasing it.",
+	offers: [
+		{ "@type": "Offer", name: "Starter", price: "0", priceCurrency: "USD" },
+		{ "@type": "Offer", name: "Pro", price: "18", priceCurrency: "USD" },
+		{ "@type": "Offer", name: "Business", price: "36", priceCurrency: "USD" },
+	],
+	creator: { "@type": "Person", name: site.author.name, url: site.author.hireUrl },
+};
+---
+
+<Layout jsonLd={jsonLd}>
+	<Navbar />
+	<main id="main-content">
+		<Hero />
+		<TrustedBy />
+		<ChapterAutomation />
+
+		<!-- Light band: two chapters on a light background for contrast (huly-style rhythm) -->
+		<div class="theme-light light-band">
+			<ChapterCollab />
+			<BentoAI />
+		</div>
+
+		<ChapterPlanning />
+		<Quote />
+		<Reviews />
+		<Pricing />
+		<FAQ />
+		<CTAOrb />
+	</main>
+	<Footer />
+	<ContactDialog />
+</Layout>
+
+<style>
+	.light-band {
+		position: relative;
+		border-radius: 2.5rem;
+		background:
+			radial-gradient(ellipse 70% 40% at 50% 0%, rgba(139, 92, 246, 0.07), transparent 70%),
+			linear-gradient(180deg, #f7f8fc 0%, #eef1f7 100%);
+	}
+
+	.light-band::after {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		height: 6rem;
+		background: linear-gradient(to bottom, transparent, rgba(7, 11, 20, 0.04));
+		content: "";
+		pointer-events: none;
+	}
+</style>

@@ -1,0 +1,99 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/manrope";
+import "../styles/tailwind.css";
+import "../styles/global.css";
+import "../styles/effects.css";
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
+
+interface Props {
+	title?: string;
+	description?: string;
+	canonicalURL?: string;
+	image?: string;
+	/** Keep the page out of search results (e.g. demo sign-in). */
+	noindex?: boolean;
+	/** Structured data (JSON-LD) for search engines. */
+	jsonLd?: Record<string, unknown>;
+}
+
+const {
+	title = "NexaFlow — Plan, automate and ship in one calm workspace",
+	description = "NexaFlow brings projects, automations and AI meeting notes into one calm workspace, so your team spends its time on the work, not on chasing it.",
+	canonicalURL,
+	image = "/social-preview.png",
+	noindex = false,
+	jsonLd,
+} = Astro.props;
+
+const canonical = canonicalURL
+	? new URL(canonicalURL)
+	: Astro.site
+		? new URL(Astro.url.pathname, Astro.site)
+		: undefined;
+
+const socialImage = Astro.site
+	? new URL(image, Astro.site).toString()
+	: image;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1"
+		/>
+
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#070b14" />
+
+		{noindex && <meta name="robots" content="noindex, nofollow" />}
+		{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin="anonymous" />
+		<link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin="anonymous" />
+
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+		<!-- Turns on motion styles only when JS runs, so content is never hidden without it -->
+		<script is:inline>document.documentElement.classList.add("motion-ready");</script>
+
+		{canonical && <link rel="canonical" href={canonical} />}
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="NexaFlow" />
+		{canonical && <meta property="og:url" content={canonical} />}
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={socialImage} />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={socialImage} />
+
+		<title>{title}</title>
+	</head>
+
+	<body>
+		<a class="skip-link" href="#main-content">
+			Skip to main content
+		</a>
+
+		<slot />
+
+		<script>
+			import { initEffects } from "../scripts/effects";
+			initEffects();
+		</script>
+	</body>
+</html>

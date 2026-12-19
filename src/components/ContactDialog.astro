@@ -1,0 +1,673 @@
+---
+/**
+ * One form for every call to action: waitlist, demo, sales and questions.
+ * Open it from any element with data-contact="start|demo|sales|question".
+ * Sends through Web3Forms when site.web3formsKey is set; otherwise demo mode.
+ */
+import { site } from "../data/site";
+
+const intents = {
+	start: {
+		title: "Start your free workspace",
+		sub: "Join the waitlist and we'll send your invite within a day.",
+		button: "Join the waitlist",
+		done: "You're on the list",
+		doneSub: "Watch your inbox — your invite is on its way.",
+		messageLabel: "What will your team use NexaFlow for? (optional)",
+	},
+	demo: {
+		title: "Book a 20-minute demo",
+		sub: "A product specialist walks you through NexaFlow with your own workflow.",
+		button: "Request a demo",
+		done: "Demo requested",
+		doneSub: "We'll email you a few times that work within one business day.",
+		messageLabel: "Anything we should know beforehand? (optional)",
+	},
+	sales: {
+		title: "Talk to sales",
+		sub: "SSO, permissions, data residency or a custom plan — let's find the right fit.",
+		button: "Contact sales",
+		done: "Message sent",
+		doneSub: "Someone from our team will reply within one business day.",
+		messageLabel: "Tell us about your team and requirements (optional)",
+	},
+	question: {
+		title: "Ask the team",
+		sub: "A real person reads every message and replies within a day.",
+		button: "Send message",
+		done: "Message sent",
+		doneSub: "Thanks — we'll get back to you within a day.",
+		messageLabel: "Your question",
+	},
+};
+
+const isDemoMode = !site.web3formsKey;
+---
+
+<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title" aria-describedby="contact-sub">
+	<div class="cd-panel" data-intents={JSON.stringify(intents)}>
+		<button type="button" class="cd-close" data-cd-close aria-label="Close">
+			<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9" /></svg>
+		</button>
+
+		<div class="cd-form-view" data-cd-view="form">
+			<span class="cd-mark" aria-hidden="true"><span></span><span></span></span>
+			<h2 id="contact-title" data-cd-title>{intents.start.title}</h2>
+			<p id="contact-sub" class="cd-sub" data-cd-sub>{intents.start.sub}</p>
+
+			<form class="cd-form" novalidate data-cd-form data-key={site.web3formsKey}>
+				<input type="hidden" name="intent" value="start" data-cd-intent />
+				<input type="hidden" name="subject" value="NexaFlow: new waitlist signup" data-cd-subject />
+				<input type="hidden" name="from_name" value="NexaFlow website" />
+				<!-- spam trap: real people never see or fill this -->
+				<input type="checkbox" name="botcheck" class="cd-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+				<div class="cd-row">
+					<label class="cd-field">
+						<span>Full name</span>
+						<input name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="err-name" />
+						<small class="cd-error" id="err-name" data-error-for="name"></small>
+					</label>
+					<label class="cd-field">
+						<span>Work email</span>
+						<input name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="err-email" />
+						<small class="cd-error" id="err-email" data-error-for="email"></small>
+					</label>
+				</div>
+
+				<div class="cd-row">
+					<label class="cd-field">
+						<span>Company <em>(optional)</em></span>
+						<input name="company" type="text" autocomplete="organization" maxlength="80" />
+					</label>
+					<label class="cd-field">
+						<span>Team size</span>
+						<select name="team_size">
+							<option>1–10</option>
+							<option>11–50</option>
+							<option>51–200</option>
+							<option>200+</option>
+						</select>
+					</label>
+				</div>
+
+				<label class="cd-field">
+					<span data-cd-message-label>{intents.start.messageLabel}</span>
+					<textarea name="message" rows="3" maxlength="1000" aria-describedby="err-message"></textarea>
+					<small class="cd-error" id="err-message" data-error-for="message"></small>
+				</label>
+
+				<p class="cd-form-error" role="alert" data-cd-form-error hidden></p>
+
+				<button type="submit" class="button button-primary cd-submit" data-cd-submit>
+					<span data-cd-button>{intents.start.button}</span>
+					<span class="cd-spinner" aria-hidden="true"></span>
+				</button>
+
+				<p class="cd-fine">
+					We only use your details to reply. No spam, ever.
+					{isDemoMode && <span class="cd-demo">Demo mode: this form isn't connected yet, so nothing is sent.</span>}
+				</p>
+			</form>
+		</div>
+
+		<div class="cd-done-view" data-cd-view="done" hidden>
+			<span class="cd-check" aria-hidden="true">
+				<svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" /></svg>
+			</span>
+			<h2 data-cd-done tabindex="-1">You're on the list</h2>
+			<p class="cd-sub" data-cd-done-sub>Watch your inbox — your invite is on its way.</p>
+			<button type="button" class="button button-secondary" data-cd-close>Back to the site</button>
+		</div>
+	</div>
+</dialog>
+
+<script>
+	type Intent = {
+		title: string;
+		sub: string;
+		button: string;
+		done: string;
+		doneSub: string;
+		messageLabel: string;
+	};
+
+	const dialog = document.querySelector<HTMLDialogElement>("#contact-dialog");
+
+	if (dialog && typeof dialog.showModal === "function") {
+		const panel = dialog.querySelector<HTMLElement>(".cd-panel")!;
+		const intents = JSON.parse(panel.dataset.intents ?? "{}") as Record<string, Intent>;
+		const form = dialog.querySelector<HTMLFormElement>("[data-cd-form]")!;
+		const views = {
+			form: dialog.querySelector<HTMLElement>('[data-cd-view="form"]')!,
+			done: dialog.querySelector<HTMLElement>('[data-cd-view="done"]')!,
+		};
+		const q = <T extends HTMLElement>(sel: string) => dialog.querySelector<T>(sel)!;
+		const submit = q<HTMLButtonElement>("[data-cd-submit]");
+		const formError = q<HTMLElement>("[data-cd-form-error]");
+		const accessKey = form.dataset.key ?? "";
+		const subjects: Record<string, string> = {
+			start: "NexaFlow: new waitlist signup",
+			demo: "NexaFlow: demo request",
+			sales: "NexaFlow: sales enquiry",
+			question: "NexaFlow: question from the website",
+		};
+		let current = "start";
+
+		const setText = (sel: string, text: string) => (q<HTMLElement>(sel).textContent = text);
+
+		function open(intent: string) {
+			current = intents[intent] ? intent : "start";
+			const it = intents[current];
+			setText("[data-cd-title]", it.title);
+			setText("[data-cd-sub]", it.sub);
+			setText("[data-cd-button]", it.button);
+			setText("[data-cd-message-label]", it.messageLabel);
+			setText("[data-cd-done]", it.done);
+			setText("[data-cd-done-sub]", it.doneSub);
+			q<HTMLInputElement>("[data-cd-intent]").value = current;
+			q<HTMLInputElement>("[data-cd-subject]").value = subjects[current];
+			form.message.required = current === "question";
+			views.form.hidden = false;
+			views.done.hidden = true;
+			formError.hidden = true;
+			clearErrors();
+			dialog!.showModal();
+			document.documentElement.classList.add("dialog-open");
+			window.setTimeout(() => (form.elements.namedItem("name") as HTMLInputElement)?.focus(), 50);
+		}
+
+		function close() {
+			dialog!.close();
+		}
+
+		dialog.addEventListener("close", () => {
+			document.documentElement.classList.remove("dialog-open");
+			if (!views.done.hidden) form.reset();
+		});
+
+		// keep Tab inside the dialog (Chrome otherwise lets it escape to the browser toolbar)
+		dialog.addEventListener("keydown", (event) => {
+			if (event.key !== "Tab") return;
+			const focusables = [
+				...dialog.querySelectorAll<HTMLElement>("a[href], button, input:not([type=hidden]), select, textarea"),
+			].filter((el) => !el.closest("[hidden]") && el.tabIndex !== -1 && !(el as HTMLButtonElement).disabled);
+			if (!focusables.length) return;
+			const first = focusables[0];
+			const last = focusables[focusables.length - 1];
+			if (event.shiftKey && document.activeElement === first) {
+				event.preventDefault();
+				last.focus();
+			} else if (!event.shiftKey && document.activeElement === last) {
+				event.preventDefault();
+				first.focus();
+			}
+		});
+
+		// click on the backdrop closes
+		dialog.addEventListener("click", (event) => {
+			if (event.target === dialog) close();
+		});
+
+		dialog.querySelectorAll("[data-cd-close]").forEach((b) => b.addEventListener("click", close));
+
+		document.addEventListener("click", (event) => {
+			const trigger = (event.target as HTMLElement).closest<HTMLElement>("[data-contact]");
+			if (!trigger) return;
+			event.preventDefault();
+			open(trigger.dataset.contact ?? "start");
+		});
+
+		/* ---------- validation ---------- */
+		const messages: Record<string, (el: HTMLInputElement | HTMLTextAreaElement) => string> = {
+			name: (el) => (el.value.trim().length < 2 ? "Please enter your name." : ""),
+			email: (el) =>
+				!el.value.trim()
+					? "Please enter your email."
+					: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())
+						? "That email doesn't look right."
+						: "",
+			message: (el) => (el.required && el.value.trim().length < 5 ? "Please add a short message." : ""),
+		};
+
+		function validateField(name: string) {
+			const el = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null;
+			if (!el || !messages[name]) return true;
+			const msg = messages[name](el);
+			const slot = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+			if (slot) slot.textContent = msg;
+			el.setAttribute("aria-invalid", String(Boolean(msg)));
+			return !msg;
+		}
+
+		function clearErrors() {
+			form.querySelectorAll<HTMLElement>("[data-error-for]").forEach((s) => (s.textContent = ""));
+			form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+		}
+
+		["name", "email", "message"].forEach((name) => {
+			const el = form.elements.namedItem(name) as HTMLElement | null;
+			el?.addEventListener("blur", () => {
+				if ((el as HTMLInputElement).value) validateField(name);
+			});
+			el?.addEventListener("input", () => {
+				if (el.getAttribute("aria-invalid") === "true") validateField(name);
+			});
+		});
+
+		/* ---------- submit ---------- */
+		function showDone() {
+			views.form.hidden = true;
+			views.done.hidden = false;
+			q<HTMLElement>("[data-cd-done]").focus();
+		}
+
+		form.addEventListener("submit", async (event) => {
+			event.preventDefault();
+			formError.hidden = true;
+			const valid = ["name", "email", "message"].map(validateField).every(Boolean);
+			if (!valid) {
+				form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+				return;
+			}
+			if ((form.elements.namedItem("botcheck") as HTMLInputElement).checked) return; // bot
+
+			submit.disabled = true;
+			submit.classList.add("is-sending");
+
+			try {
+				if (!accessKey) {
+					// demo mode: behave like a real submission, send nothing
+					await new Promise((r) => window.setTimeout(r, 700));
+				} else {
+					const data = Object.fromEntries(new FormData(form).entries());
+					delete (data as Record<string, unknown>).botcheck;
+					const res = await fetch("https://api.web3forms.com/submit", {
+						method: "POST",
+						headers: { "Content-Type": "application/json", Accept: "application/json" },
+						body: JSON.stringify({ ...data, access_key: accessKey }),
+					});
+					const json = await res.json().catch(() => ({}));
+					if (!res.ok || json.success === false) throw new Error(json.message || "Request failed");
+				}
+				showDone();
+			} catch {
+				formError.textContent = "Something went wrong sending your message. Please try again in a moment.";
+				formError.hidden = false;
+			} finally {
+				submit.disabled = false;
+				submit.classList.remove("is-sending");
+			}
+		});
+
+		// /?contact=start (used by the sign-in page) opens the form on arrival
+		const fromUrl = new URLSearchParams(window.location.search).get("contact");
+		if (fromUrl) {
+			open(fromUrl);
+			history.replaceState(null, "", window.location.pathname + window.location.hash);
+		}
+	}
+</script>
+
+<style>
+	.contact-dialog {
+		width: min(36rem, calc(100% - 2rem));
+		max-height: calc(100dvh - 2rem);
+		padding: 0;
+		overflow: visible;
+		border: 0;
+		background: transparent;
+		color: var(--color-text);
+	}
+
+	.contact-dialog::backdrop {
+		background: rgba(3, 6, 14, 0.7);
+		backdrop-filter: blur(6px);
+		-webkit-backdrop-filter: blur(6px);
+	}
+
+	.contact-dialog[open] {
+		animation: cd-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.contact-dialog[open]::backdrop {
+		animation: cd-fade 240ms ease;
+	}
+
+	.cd-panel {
+		position: relative;
+		max-height: calc(100dvh - 2rem);
+		padding: clamp(1.5rem, 4vw, 2.25rem);
+		overflow-y: auto;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		border-radius: 1.5rem;
+		background:
+			radial-gradient(ellipse 70% 40% at 50% 0%, rgba(139, 92, 246, 0.18), transparent 70%),
+			#0a0f1c;
+		box-shadow:
+			0 40px 100px rgba(0, 0, 0, 0.6),
+			0 0 0 1px rgba(255, 255, 255, 0.03);
+	}
+
+	.cd-close {
+		position: absolute;
+		top: 1rem;
+		right: 1rem;
+		display: grid;
+		width: 2.2rem;
+		height: 2.2rem;
+		place-items: center;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.05);
+		color: var(--color-text-muted);
+		transition:
+			background-color 160ms ease,
+			color 160ms ease;
+	}
+
+	.cd-close:hover {
+		background: rgba(255, 255, 255, 0.1);
+		color: var(--color-text);
+	}
+
+	.cd-close svg {
+		width: 1rem;
+		height: 1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+	}
+
+	.cd-mark {
+		position: relative;
+		display: block;
+		width: 2.4rem;
+		height: 2.4rem;
+		margin-bottom: 1.1rem;
+		overflow: hidden;
+		border-radius: 0.75rem;
+		background: var(--gradient-primary);
+		box-shadow: 0 0 30px rgba(139, 92, 246, 0.45);
+	}
+
+	.cd-mark span {
+		position: absolute;
+		width: 0.55rem;
+		height: 1.3rem;
+		border-radius: 1rem;
+		background: #fff;
+		transform: rotate(35deg);
+	}
+
+	.cd-mark span:first-child {
+		top: 0.42rem;
+		left: 0.72rem;
+	}
+
+	.cd-mark span:last-child {
+		right: 0.68rem;
+		bottom: 0.4rem;
+		opacity: 0.72;
+	}
+
+	.contact-dialog h2 {
+		margin: 0 2.5rem 0.5rem 0;
+		font-size: clamp(1.5rem, 3vw, 1.9rem);
+		line-height: 1.1;
+		letter-spacing: -0.04em;
+	}
+
+	.contact-dialog h2:focus {
+		outline: none;
+	}
+
+	.cd-sub {
+		margin: 0 0 1.5rem;
+		font-size: 0.95rem;
+	}
+
+	.cd-form {
+		display: grid;
+		gap: 0.9rem;
+	}
+
+	.cd-row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.9rem;
+	}
+
+	.cd-field {
+		display: grid;
+		gap: 0.4rem;
+	}
+
+	.cd-field > span {
+		color: var(--color-text-soft);
+		font-size: 0.8rem;
+		font-weight: 600;
+	}
+
+	.cd-field em {
+		color: var(--color-text-muted);
+		font-style: normal;
+		font-weight: 500;
+	}
+
+	.cd-field input,
+	.cd-field select,
+	.cd-field textarea {
+		width: 100%;
+		padding: 0.7rem 0.85rem;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		border-radius: 0.75rem;
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--color-text);
+		font: inherit;
+		font-size: 0.92rem;
+		transition:
+			border-color 160ms ease,
+			background-color 160ms ease,
+			box-shadow 160ms ease;
+	}
+
+	.cd-field select {
+		appearance: none;
+		background-image:
+			linear-gradient(45deg, transparent 50%, #94a3b8 50%),
+			linear-gradient(135deg, #94a3b8 50%, transparent 50%);
+		background-position:
+			calc(100% - 1.1rem) 52%,
+			calc(100% - 0.8rem) 52%;
+		background-repeat: no-repeat;
+		background-size: 0.3rem 0.3rem;
+	}
+
+	.cd-field select option {
+		background: #0a0f1c;
+	}
+
+	.cd-field textarea {
+		resize: vertical;
+		min-height: 5.5rem;
+	}
+
+	.cd-field input:focus,
+	.cd-field select:focus,
+	.cd-field textarea:focus {
+		border-color: rgba(167, 139, 250, 0.7);
+		background: rgba(255, 255, 255, 0.06);
+		outline: none;
+		box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.18);
+	}
+
+	.cd-field [aria-invalid="true"] {
+		border-color: rgba(251, 113, 133, 0.8);
+	}
+
+	.cd-error {
+		min-height: 0;
+		color: #fda4af;
+		font-size: 0.75rem;
+	}
+
+	.cd-error:empty {
+		display: none;
+	}
+
+	.cd-trap {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.cd-form-error {
+		margin: 0;
+		padding: 0.7rem 0.85rem;
+		border: 1px solid rgba(251, 113, 133, 0.35);
+		border-radius: 0.75rem;
+		background: rgba(244, 63, 94, 0.08);
+		color: #fecdd3;
+		font-size: 0.85rem;
+	}
+
+	.cd-submit {
+		position: relative;
+		width: 100%;
+		margin-top: 0.3rem;
+	}
+
+	.cd-spinner {
+		display: none;
+		width: 1rem;
+		height: 1rem;
+		border: 2px solid rgba(11, 16, 32, 0.25);
+		border-top-color: #0b1020;
+		border-radius: 50%;
+		animation: cd-spin 700ms linear infinite;
+	}
+
+	.cd-submit.is-sending .cd-spinner {
+		display: inline-block;
+	}
+
+	.cd-submit.is-sending {
+		cursor: progress;
+		opacity: 0.85;
+	}
+
+	.cd-fine {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: 0.75rem;
+		text-align: center;
+	}
+
+	.cd-demo {
+		display: block;
+		margin-top: 0.35rem;
+		color: #fcd34d;
+	}
+
+	/* success */
+	.cd-done-view {
+		display: grid;
+		justify-items: center;
+		padding: 1.5rem 0 0.5rem;
+		text-align: center;
+	}
+
+	.cd-done-view[hidden],
+	.cd-form-view[hidden] {
+		display: none;
+	}
+
+	.cd-done-view h2 {
+		margin-right: 0;
+	}
+
+	.cd-check {
+		display: grid;
+		width: 3.5rem;
+		height: 3.5rem;
+		margin-bottom: 1.2rem;
+		place-items: center;
+		border-radius: 50%;
+		background: rgba(74, 222, 128, 0.14);
+		box-shadow:
+			0 0 0 8px rgba(74, 222, 128, 0.06),
+			0 0 40px rgba(74, 222, 128, 0.25);
+		animation: cd-pop 500ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.cd-check svg {
+		width: 1.6rem;
+		height: 1.6rem;
+		fill: none;
+		stroke: #4ade80;
+		stroke-width: 2.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-dasharray: 24;
+		stroke-dashoffset: 0;
+		animation: cd-draw 600ms 150ms ease both;
+	}
+
+	.cd-done-view .cd-sub {
+		max-width: 22rem;
+	}
+
+	:global(html.dialog-open) {
+		overflow: hidden;
+	}
+
+	@keyframes cd-in {
+		from {
+			opacity: 0;
+			transform: translateY(12px) scale(0.98);
+		}
+	}
+
+	@keyframes cd-fade {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes cd-spin {
+		to {
+			transform: rotate(1turn);
+		}
+	}
+
+	@keyframes cd-pop {
+		from {
+			transform: scale(0.6);
+			opacity: 0;
+		}
+	}
+
+	@keyframes cd-draw {
+		from {
+			stroke-dashoffset: 24;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.cd-row {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.contact-dialog[open],
+		.contact-dialog[open]::backdrop,
+		.cd-check,
+		.cd-check svg {
+			animation: none;
+		}
+	}
+</style>
