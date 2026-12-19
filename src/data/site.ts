@@ -3,13 +3,13 @@
  * Edit these values instead of hunting through components.
  */
 export const site = {
-	name: "NexaFlow",
+	name: "Axiren",
 	/** Live URL of this upgraded version. Follows `site` in astro.config.mjs / the SITE_URL variable. */
 	afterUrl: import.meta.env.SITE.replace(/\/$/, ""),
 	/** Live URL of the original version, kept online for the before/after comparison. */
 	beforeUrl: "https://nexaflow-saas.vercel.app",
 	/** Source code of this version. */
-	repoUrl: "https://github.com/irfanarslan-ux/nexaflow-pro",
+	repoUrl: "https://github.com/irfanarslan-ux/axiren",
 	/** Portfolio credit shown in the footer and on the case study. */
 	author: {
 		name: "AR Visuals",

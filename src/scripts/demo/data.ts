@@ -1,5 +1,5 @@
 /**
- * Seed data for the interactive NexaFlow demo in the hero.
+ * Seed data for the interactive Axiren demo in the hero.
  * Everything is fictional. "Today" in the demo is March 11.
  */
 
@@ -175,10 +175,10 @@ export const seedTasks = (): Task[] => [
 
 export const seedInbox = (): InboxItem[] => [
 	{ id: "i1", kind: "mention", who: "MC", text: "mentioned you on “Homepage QA”: can you sign off the accessibility pass?", taskId: "t6", time: "12m", read: false },
-	{ id: "i2", kind: "automation", who: "NX", text: "Automation moved “Homepage QA” to Review and pinged Maya", taskId: "t6", time: "40m", read: false },
+	{ id: "i2", kind: "automation", who: "AX", text: "Automation moved “Homepage QA” to Review and pinged Maya", taskId: "t6", time: "40m", read: false },
 	{ id: "i3", kind: "assign", who: "SR", text: "assigned you to “Empty states for new workspaces”", taskId: "t2", time: "2h", read: true },
 	{ id: "i4", kind: "comment", who: "JL", text: "commented on “Guided import”: mapping screen is in staging", taskId: "t4", time: "3h", read: true },
-	{ id: "i5", kind: "ai", who: "NX", text: "Nexa AI: 1 task in Onboarding v2 is overdue and blocking the launch", taskId: "t7", time: "5h", read: true },
+	{ id: "i5", kind: "ai", who: "AX", text: "Axiren AI: 1 task in Onboarding v2 is overdue and blocking the launch", taskId: "t7", time: "5h", read: true },
 ];
 
 export const seedAutomations = (): Automation[] => [
@@ -208,7 +208,7 @@ export const seedDocs = (): Doc[] => [
 ];
 
 export const seedActivity = (): Activity[] => [
-	{ who: "NX", text: "ran Review handoff for “Homepage QA”", time: "40m" },
+	{ who: "AX", text: "ran Review handoff for “Homepage QA”", time: "40m" },
 	{ who: "JL", text: "moved “Guided import” to In progress", time: "1h" },
 	{ who: "MC", text: "commented on “API docs for imports”", time: "3h" },
 	{ who: "SR", text: "completed “New logo exploration”", time: "1d" },

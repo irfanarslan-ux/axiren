@@ -1,13 +1,13 @@
-# NexaFlow Pro
+# Axiren
 
 A premium SaaS landing page for a fictional product, built as a portfolio piece.
-It's the rebuilt version of [NexaFlow](https://nexaflow-saas.vercel.app): same
+It's the renamed, rebuilt version of [NexaFlow](https://nexaflow-saas.vercel.app): same
 product, but told the way high-end product sites are (huly.io-style): a story in
 chapters, one big visual per section, a light band for rhythm and calm motion.
 The before/after comparison lives at **`/case-study`**.
 
 **Page order:** Hero (volumetric beam) → logo strip → Automation → *light band:*
-Collaboration + Nexa AI bento → Planning → big quote → wall of reviews → Pricing → FAQ → lens-orb CTA.
+Collaboration + Axiren AI bento → Planning → big quote → wall of reviews → Pricing → FAQ → lens-orb CTA.
 
 **Stack:** Astro 7 · React 19 (islands, case study only) · Tailwind CSS 4 · vanilla TypeScript effects · Vercel
 
@@ -83,9 +83,9 @@ The product shot in the hero is a working mini-app, not a picture:
 
 - Sidebar views: Home, My tasks, Inbox, Automations, Roadmap, and four projects
 - Project tabs: Board (drag cards between columns, add tasks), Timeline, Docs, Automations
-- Task drawer: status, checklist, comments, "Break it down with Nexa", mark complete
+- Task drawer: status, checklist, comments, "Break it down with Axiren", mark complete
 - Moving a card to **Review** fires the "Review handoff" automation (toast + Inbox item)
-- Nexa AI: live "Draft status update" written from the board, and a chat that answers from the data
+- Axiren AI: live "Draft status update" written from the board, and a chat that answers from the data
 - ⌘K / Ctrl+K command palette; full keyboard support; phone layout with view pills
 
 Code lives in `src/scripts/demo/`: `data.ts` (seed data), `views.ts` (HTML templates
@@ -116,22 +116,22 @@ uses them automatically. Without them the page still looks complete.
 
 ## Deploy (free)
 
-1. Create an empty repo **`nexaflow-pro`** on GitHub (account `irfanarslan-ux`).
+1. Create an empty repo **`axiren`** on GitHub (account `irfanarslan-ux`).
 2. In this folder:
    ```bash
    git init
    git add .
-   git commit -m "NexaFlow Pro: premium effects upgrade"
+   git commit -m "Axiren: premium landing page"
    git branch -M main
-   git remote add origin https://github.com/irfanarslan-ux/nexaflow-pro.git
+   git remote add origin https://github.com/irfanarslan-ux/axiren.git
    git push -u origin main
    ```
 3. On Cloudflare: **Workers & Pages → Create → Import a repository** → pick
-   `nexaflow-pro`. Keep the defaults: build command `npm run build`, deploy command
+   `axiren`. Keep the defaults: build command `npm run build`, deploy command
    `npx wrangler deploy`. `wrangler.jsonc` tells Cloudflare to serve `dist/` as a
    static site with the custom 404 page.
 4. The live address is shown after the first deploy
-   (`https://nexaflow-pro.<your-subdomain>.workers.dev`). Put it in `SITE_URL` in
+   (`https://axiren.<your-subdomain>.workers.dev`). Put it in `SITE_URL` in
    `astro.config.mjs` (or as a build variable under Settings → Build) and push.
    The sitemap, social previews, structured data and case-study links all follow it.
 

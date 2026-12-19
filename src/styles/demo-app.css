@@ -1,5 +1,5 @@
 /*
- * Interactive NexaFlow demo (hero). Global, namespaced with .nf-* because the
+ * Interactive Axiren demo (hero). Global, namespaced with .nf-* because the
  * markup is rendered from TypeScript templates.
  */
 
@@ -1835,7 +1835,7 @@
 		display: grid !important;
 	}
 
-	/* Nexa AI becomes a sheet over the board */
+	/* Axiren AI becomes a sheet over the board */
 	.nf-ai {
 		position: absolute;
 		z-index: 12;

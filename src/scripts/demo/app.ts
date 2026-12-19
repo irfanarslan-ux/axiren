@@ -1,5 +1,5 @@
 /**
- * Interactive NexaFlow demo controller (vanilla TS, no framework).
+ * Interactive Axiren demo controller (vanilla TS, no framework).
  * The server renders the first frame with the same templates; this file takes
  * over on load and re-renders regions after every action.
  */
@@ -77,7 +77,7 @@ export function mountDemo(root: HTMLElement) {
 
 	/* ---------------------------------------------------------------- helpers */
 
-	const first = (id: string) => people[id]?.name.split(" ")[0] ?? "Nexa";
+	const first = (id: string) => people[id]?.name.split(" ")[0] ?? "Axiren";
 	const task = (id?: string) => s.tasks.find((t) => t.id === id);
 
 	function toast(title: string, sub = "", tone: "ok" | "auto" | "ai" = "ok") {
@@ -117,13 +117,13 @@ export function mountDemo(root: HTMLElement) {
 		s.inbox.unshift({
 			id: `i${Date.now()}`,
 			kind: "automation",
-			who: "NX",
+			who: "AX",
 			text: `Automation moved “${t.title}” to Review and pinged ${first(lead)}`,
 			taskId: t.id,
 			time: "now",
 			read: false,
 		});
-		log("NX", `ran Review handoff for “${t.title}”`);
+		log("AX", `ran Review handoff for “${t.title}”`);
 	}
 
 	function setStatus(id: string, status: Status) {
@@ -284,11 +284,11 @@ export function mountDemo(root: HTMLElement) {
 					"Get feedback and finalise",
 				].filter((text) => !t.checklist.some((c) => c.text === text));
 				if (!steps.length) {
-					toast("Nexa AI", "This task is already broken down.", "ai");
+					toast("Axiren AI", "This task is already broken down.", "ai");
 					return;
 				}
 				t.checklist.push(...steps.map((text) => ({ text, done: false })));
-				toast("Nexa added steps", `${steps.length} steps added to “${t.title}”`, "ai");
+				toast("Axiren AI added steps", `${steps.length} steps added to “${t.title}”`, "ai");
 				break;
 			}
 			case "add":
@@ -341,7 +341,7 @@ export function mountDemo(root: HTMLElement) {
 				if (!a || !a.on) return;
 				a.runs += 1;
 				toast(`Automation ran: ${a.name}`, a.then, "auto");
-				log("NX", `ran ${a.name}`);
+				log("AX", `ran ${a.name}`);
 				break;
 			}
 			case "open-doc":

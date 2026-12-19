@@ -13,11 +13,11 @@ const intents = {
 		button: "Join the waitlist",
 		done: "You're on the list",
 		doneSub: "Watch your inbox — your invite is on its way.",
-		messageLabel: "What will your team use NexaFlow for? (optional)",
+		messageLabel: "What will your team use Axiren for? (optional)",
 	},
 	demo: {
 		title: "Book a 20-minute demo",
-		sub: "A product specialist walks you through NexaFlow with your own workflow.",
+		sub: "A product specialist walks you through Axiren with your own workflow.",
 		button: "Request a demo",
 		done: "Demo requested",
 		doneSub: "We'll email you a few times that work within one business day.",
@@ -57,8 +57,8 @@ const isDemoMode = !site.web3formsKey;
 
 			<form class="cd-form" novalidate data-cd-form data-key={site.web3formsKey}>
 				<input type="hidden" name="intent" value="start" data-cd-intent />
-				<input type="hidden" name="subject" value="NexaFlow: new waitlist signup" data-cd-subject />
-				<input type="hidden" name="from_name" value="NexaFlow website" />
+				<input type="hidden" name="subject" value="Axiren: new waitlist signup" data-cd-subject />
+				<input type="hidden" name="from_name" value="Axiren website" />
 				<!-- spam trap: real people never see or fill this -->
 				<input type="checkbox" name="botcheck" class="cd-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
@@ -147,10 +147,10 @@ const isDemoMode = !site.web3formsKey;
 		const formError = q<HTMLElement>("[data-cd-form-error]");
 		const accessKey = form.dataset.key ?? "";
 		const subjects: Record<string, string> = {
-			start: "NexaFlow: new waitlist signup",
-			demo: "NexaFlow: demo request",
-			sales: "NexaFlow: sales enquiry",
-			question: "NexaFlow: question from the website",
+			start: "Axiren: new waitlist signup",
+			demo: "Axiren: demo request",
+			sales: "Axiren: sales enquiry",
+			question: "Axiren: question from the website",
 		};
 		let current = "start";
 

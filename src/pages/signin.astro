@@ -1,26 +1,26 @@
 ---
 /**
- * Demo sign-in page. NexaFlow is fictional, so nothing is ever sent or stored:
+ * Demo sign-in page. Axiren is fictional, so nothing is ever sent or stored:
  * submitting shows a friendly explanation instead. Kept out of search results.
  */
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Sign in — NexaFlow" description="Sign in to your NexaFlow workspace." noindex>
+<Layout title="Sign in — Axiren" description="Sign in to your Axiren workspace." noindex>
 	<main id="main-content" class="auth">
 		<div class="auth-beam" aria-hidden="true">
 			<span class="auth-core"></span>
 			<span class="auth-glow"></span>
 		</div>
 
-		<a class="auth-home" href="/">← Back to NexaFlow</a>
+		<a class="auth-home" href="/">← Back to Axiren</a>
 
 		<section class="auth-card" aria-labelledby="signin-title">
-			<a class="auth-logo" href="/" aria-label="NexaFlow home">
+			<a class="auth-logo" href="/" aria-label="Axiren home">
 				<span class="mark" aria-hidden="true"><span></span><span></span></span>
 			</a>
 			<h1 id="signin-title">Welcome back</h1>
-			<p class="auth-sub">Sign in to your NexaFlow workspace.</p>
+			<p class="auth-sub">Sign in to your Axiren workspace.</p>
 
 			<button type="button" class="auth-sso" data-demo-signin>
 				<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -49,13 +49,13 @@ import Layout from "../layouts/Layout.astro";
 			<div class="auth-notice" role="status" data-signin-notice hidden>
 				<strong>This is a demo workspace.</strong>
 				<p>
-					NexaFlow is a fictional product built as a portfolio piece, so there's no account to sign in to.
+					Axiren is a fictional product built as a portfolio piece, so there's no account to sign in to.
 					Nothing you typed was sent or stored.
 				</p>
 				<a class="button button-secondary" href="/?contact=start">Join the waitlist instead</a>
 			</div>
 
-			<p class="auth-switch">New to NexaFlow? <a href="/?contact=start">Start for free</a></p>
+			<p class="auth-switch">New to Axiren? <a href="/?contact=start">Start for free</a></p>
 		</section>
 
 		<p class="auth-legal">Demo workspace · nothing you enter here is sent or stored</p>

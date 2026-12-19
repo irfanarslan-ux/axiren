@@ -1,5 +1,5 @@
 {
-  "name": "nexaflow-pro",
+  "name": "axiren",
   "type": "module",
   "version": "1.0.0",
   "engines": {
@@ -30,5 +30,5 @@
     "@types/react-dom": "^19.3.0",
     "typescript": "^6.0.3"
   },
-  "description": "NexaFlow Pro — premium SaaS landing page (portfolio project) built with Astro, React and Tailwind."
+  "description": "Axiren — premium SaaS landing page (portfolio project) built with Astro, React and Tailwind."
 }

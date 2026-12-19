@@ -1,5 +1,5 @@
 /**
- * NexaFlow Pro — premium effects runtime (~2 KB, no dependencies).
+ * Axiren — premium effects runtime (~2 KB, no dependencies).
  * Pairs with src/styles/effects.css. Safe to call init more than once.
  */
 

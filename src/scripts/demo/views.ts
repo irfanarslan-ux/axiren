@@ -98,7 +98,7 @@ export const progressOf = (s: State, id: string) => {
 
 const avatar = (id: string, size = "") => {
 	const p = people[id];
-	if (!p) return `<i class="nf-av nf-av-bot ${size}" title="Nexa">✦</i>`;
+	if (!p) return `<i class="nf-av nf-av-bot ${size}" title="Axiren AI">✦</i>`;
 	return `<i class="nf-av ${size}" style="background:${p.color}" title="${esc(p.name)}">${esc(id)}</i>`;
 };
 const faces = (ids: string[], size = "") => `<span class="nf-faces">${ids.map((id) => avatar(id, size)).join("")}</span>`;
@@ -162,7 +162,7 @@ export function renderSide(s: State) {
 			})
 			.join("")}
 	</nav>
-	<button type="button" class="nf-ask" data-act="ai-chat" data-key="ask">${icon("spark")}<span>Ask Nexa anything…</span></button>`;
+	<button type="button" class="nf-ask" data-act="ai-chat" data-key="ask">${icon("spark")}<span>Ask Axiren anything…</span></button>`;
 }
 
 /* ------------------------------------------------------------------ main views */
@@ -170,7 +170,7 @@ export function renderSide(s: State) {
 const viewHead = (title: string, sub: string, extra = "") => `
 	<header class="nf-head">
 		<div><p class="nf-crumb">${esc(sub)}</p><h2 class="nf-title">${esc(title)}</h2></div>
-		<div class="nf-head-right">${extra}<button type="button" class="nf-ai-toggle" data-act="ai-sheet" aria-label="Open Nexa AI">${icon("spark")}</button></div>
+		<div class="nf-head-right">${extra}<button type="button" class="nf-ai-toggle" data-act="ai-sheet" aria-label="Open Axiren AI">${icon("spark")}</button></div>
 	</header>`;
 
 const mobileNav = (s: State) => `
@@ -353,7 +353,7 @@ function renderHome(s: State) {
 		<section class="nf-activity"><h3>Recent activity</h3>
 			${s.activity
 				.slice(0, 5)
-				.map((a) => `<p>${avatar(a.who, "xs")}<span><b>${esc(people[a.who]?.name.split(" ")[0] ?? "Nexa")}</b> ${esc(a.text)}</span><time>${esc(a.time)}</time></p>`)
+				.map((a) => `<p>${avatar(a.who, "xs")}<span><b>${esc(people[a.who]?.name.split(" ")[0] ?? "Axiren")}</b> ${esc(a.text)}</span><time>${esc(a.time)}</time></p>`)
 				.join("")}
 		</section>
 	</div>`;
@@ -409,7 +409,7 @@ function renderInbox(s: State) {
 			.map(
 				(i) => `<button type="button" class="nf-row nf-inbox${i.read ? "" : " is-unread"}" data-act="open-inbox" data-id="${i.id}" data-key="in-${i.id}">
 			<span class="nf-kind">${kindIcon[i.kind]}</span>
-			<span class="nf-row-main"><strong>${esc(i.who === "NX" ? "Nexa" : (people[i.who]?.name ?? ""))}</strong><small>${esc(i.text)}</small></span>
+			<span class="nf-row-main"><strong>${esc(i.who === "AX" ? "Axiren AI" : (people[i.who]?.name ?? ""))}</strong><small>${esc(i.text)}</small></span>
 			<time>${esc(i.time)}</time>${i.read ? "" : `<span class="nf-unread" aria-label="Unread"></span>`}
 		</button>`,
 			)
@@ -521,8 +521,8 @@ export function renderAI(s: State) {
 	const risks = risksFor(s, inProject ? p.id : undefined);
 	const head = `<div class="nf-ai-head">
 		<span class="nf-orb">${icon("spark")}</span>
-		<span><strong>Nexa AI</strong><small>${s.ai.mode === "chat" ? "Ask anything about this workspace" : s.ai.mode === "draft" ? "Drafting a status update" : inProject ? "Project summary" : "Workspace summary"}</small></span>
-		<button type="button" class="nf-icon-btn nf-ai-close" data-act="ai-sheet-close" aria-label="Close Nexa AI">${icon("close")}</button>
+		<span><strong>Axiren AI</strong><small>${s.ai.mode === "chat" ? "Ask anything about this workspace" : s.ai.mode === "draft" ? "Drafting a status update" : inProject ? "Project summary" : "Workspace summary"}</small></span>
+		<button type="button" class="nf-icon-btn nf-ai-close" data-act="ai-sheet-close" aria-label="Close Axiren AI">${icon("close")}</button>
 	</div>`;
 
 	if (s.ai.mode === "draft") {
@@ -546,7 +546,7 @@ export function renderAI(s: State) {
 		</div>
 		<div class="nf-chips">${chips.map((c, i) => `<button type="button" data-act="ai-ask" data-q="${esc(c)}" data-key="chip-${i}">${esc(c)}</button>`).join("")}</div>
 		<form class="nf-ask-form" data-form="ask">
-			<input name="q" type="text" placeholder="Ask Nexa…" aria-label="Ask Nexa a question" autocomplete="off" maxlength="120" data-key="ask-input" />
+			<input name="q" type="text" placeholder="Ask Axiren…" aria-label="Ask Axiren a question" autocomplete="off" maxlength="120" data-key="ask-input" />
 			<button type="submit" class="nf-btn-white sm">Ask</button>
 		</form>
 		<button type="button" class="nf-link" data-act="ai-summary" data-key="ai-back2">← Back to summary</button>`;
@@ -569,7 +569,7 @@ export function renderAI(s: State) {
 			.join("")}
 	</div>
 	${inProject ? `<button type="button" class="nf-btn-white" data-act="ai-draft" data-key="ai-draft">Draft status update</button>` : ""}
-	<button type="button" class="nf-btn-ghost" data-act="ai-chat" data-key="ai-chat">${icon("spark")} Ask Nexa</button>
+	<button type="button" class="nf-btn-ghost" data-act="ai-chat" data-key="ai-chat">${icon("spark")} Ask Axiren</button>
 	<div class="nf-ai-stat"><small>Done this week</small><strong>${15 + s.tasks.filter((t) => t.status === "done").length} tasks</strong>
 		<span class="nf-bars">${[30, 45, 38, 60, 52, 75, 90].map((h) => `<i style="height:${h}%"></i>`).join("")}</span></div>`;
 }
@@ -600,7 +600,7 @@ export function renderDrawer(s: State) {
 		<div class="nf-checklist">
 			<h4>Checklist ${t.checklist.length ? `<em>${t.checklist.filter((c) => c.done).length}/${t.checklist.length}</em>` : ""}</h4>
 			${t.checklist.map((c, i) => `<button type="button" class="nf-checkitem${c.done ? " is-done" : ""}" role="checkbox" aria-checked="${c.done}" data-act="check-item" data-id="${t.id}" data-index="${i}" data-key="ci-${i}"><span class="nf-check"></span>${esc(c.text)}</button>`).join("")}
-			<button type="button" class="nf-link" data-act="ai-breakdown" data-id="${t.id}" data-key="breakdown">${icon("spark")} Break it down with Nexa</button>
+			<button type="button" class="nf-link" data-act="ai-breakdown" data-id="${t.id}" data-key="breakdown">${icon("spark")} Break it down with Axiren</button>
 		</div>
 		<div class="nf-comments">
 			<h4>Comments</h4>
