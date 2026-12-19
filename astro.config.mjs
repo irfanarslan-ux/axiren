@@ -5,7 +5,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 // Live address. Override with a SITE_URL environment variable (e.g. on Cloudflare) once it is live (used for canonical + social preview URLs).
-const SITE_URL = process.env.SITE_URL ?? "https://nexaflow-pro.pages.dev";
+const SITE_URL = process.env.SITE_URL ?? "https://nexaflow-pro.irfanarslanbeautify.workers.dev";
 
 export default defineConfig({
 	site: SITE_URL,
