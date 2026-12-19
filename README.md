@@ -126,12 +126,13 @@ uses them automatically. Without them the page still looks complete.
    git remote add origin https://github.com/irfanarslan-ux/nexaflow-pro.git
    git push -u origin main
    ```
-3. On Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** → pick
-   `nexaflow-pro`. Framework preset **Astro**, build command `npm run build`,
-   output directory `dist`. Add the environment variable `NODE_VERSION` = `22`.
-4. The site expects to live at `https://nexaflow-pro.pages.dev`. If Cloudflare gives
-   a different address (or you add your own domain), add an environment variable
-   `SITE_URL` with the real URL (Settings → Variables and Secrets) and redeploy.
+3. On Cloudflare: **Workers & Pages → Create → Import a repository** → pick
+   `nexaflow-pro`. Keep the defaults: build command `npm run build`, deploy command
+   `npx wrangler deploy`. `wrangler.jsonc` tells Cloudflare to serve `dist/` as a
+   static site with the custom 404 page.
+4. The live address is shown after the first deploy
+   (`https://nexaflow-pro.<your-subdomain>.workers.dev`). Put it in `SITE_URL` in
+   `astro.config.mjs` (or as a build variable under Settings → Build) and push.
    The sitemap, social previews, structured data and case-study links all follow it.
 
 Every `git push` to `main` redeploys automatically.
